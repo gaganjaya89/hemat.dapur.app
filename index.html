@@ -220,6 +220,10 @@
       border: 1px solid var(--border);
     }
 
+    .btn-secondary:hover {
+      background: #e1ece0;
+    }
+
     .btn-wa {
       background: #16a34a;
       color: #fff;
@@ -579,8 +583,6 @@
         MENU_HISTORY: "hematdapur_menu_history"
       };
 
-      // Hash SHA-256 untuk token uji coba: HD45-TEST-01 s.d. HD45-TEST-05
-      // Ganti daftar hash ini dengan hasil SHA-256 dari token resmi Anda.
       const ALLOWED_TOKEN_HASHES = new Set([
         "322e4f1695e925195e4c2a3a5798b4e3c538c5a09d0b1a92b0df35d2f2b82b71",
         "1f74bc7281fd869eb0dc6d2fc4d8a35c86b81d484369bb0479d4b5f0bc25d62d",
@@ -589,7 +591,6 @@
         "3b75c17d4f69bb4016b1f277c72f7b1f0cced5888f9e7f3a6024107b7fc4a29d"
       ]);
 
-      // 18 variasi menu (gabungan kos/praktis & keluarga harian)
       const MENU_CATALOG = [
         {
           id: "kos_01",
@@ -739,7 +740,8 @@
       const waOrderLink = document.getElementById("waOrderLink");
 
       let currentCombo = [];
-      let seedOffset = 0;
+      let shuffleCounter = 0;
+      let lastComboSignature = "";
 
       function formatRupiah(num) {
         return "Rp" + Math.round(num).toLocaleString("id-ID");
@@ -818,69 +820,99 @@
         }
       }
 
-      function buildMenuCombination(targetBudget, segment, dayNum, extraOffset) {
-        const pool = MENU_CATALOG.filter((item) => {
-          if (item.cost > targetBudget) return false;
-          if (segment === "semua") return true;
-          if (segment === "kos") return item.segment === "kos" || item.cost <= Math.max(25000, targetBudget * 0.6);
-          if (segment === "keluarga") return item.segment === "keluarga" || item.cost <= targetBudget;
-          return true;
-        });
-
-        const basePool = pool.length ? pool : MENU_CATALOG.filter((m) => m.cost <= targetBudget);
-        const fallbackPool = basePool.length ? basePool : [...MENU_CATALOG].sort((a, b) => a.cost - b.cost).slice(0, 1);
-
-        const rotated = [];
-        const startIdx = ((dayNum - 1) * 3 + extraOffset) % fallbackPool.length;
-        for (let i = 0; i < fallbackPool.length; i++) {
-          rotated.push(fallbackPool[(startIdx + i) % fallbackPool.length]);
+      function seededShuffle(list, seed) {
+        const arr = [...list];
+        let state = (seed * 9301 + 49297) % 233280;
+        for (let i = arr.length - 1; i > 0; i--) {
+          state = (state * 9301 + 49297) % 233280;
+          const rnd = state / 233280;
+          const j = Math.floor(rnd * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
         }
+        return arr;
+      }
 
-        const byHighCost = [...rotated].sort((a, b) => b.cost - a.cost);
+      function attemptSingleCombination(pool, targetBudget, seed) {
+        const shuffled = seededShuffle(pool, seed);
         const picked = [];
         let runningTotal = 0;
 
-        for (const item of byHighCost) {
+        // Pilih campuran item secara acak-terarah agar tetap efisien mendekati targetBudget
+        for (const item of shuffled) {
           if (picked.some((p) => p.id === item.id)) continue;
           if (runningTotal + item.cost <= targetBudget) {
             picked.push(item);
             runningTotal += item.cost;
           }
-          if (runningTotal >= targetBudget * 0.88 && picked.length >= 2) {
+          if (picked.length >= 3 && runningTotal >= targetBudget * 0.78) {
             break;
           }
         }
 
-        let improved = true;
-        while (improved && picked.length < 4) {
-          improved = false;
+        // Tambah item yang paling pas mengisi sisa anggaran (<= targetBudget)
+        let added = true;
+        while (added && picked.length < 4) {
+          added = false;
           const remaining = targetBudget - runningTotal;
-          const fitting = rotated
-            .filter((item) => !picked.some((p) => p.id === item.id) && item.cost <= remaining)
-            .sort((a, b) => b.cost - a.cost);
+          const fitting = seededShuffle(
+            pool.filter((item) => !picked.some((p) => p.id === item.id) && item.cost <= remaining),
+            seed + picked.length * 17
+          ).sort((a, b) => b.cost - a.cost);
 
           if (fitting.length > 0) {
             picked.push(fitting[0]);
             runningTotal += fitting[0].cost;
-            improved = true;
+            added = true;
           }
-        }
-
-        if (!picked.length) {
-          picked.push(fallbackPool[0]);
         }
 
         return picked;
       }
 
-      function renderRecommendations() {
+      function buildMenuCombination(targetBudget, segment, dayNum, attemptIndex, avoidSignature) {
+        const pool = MENU_CATALOG.filter((item) => {
+          if (item.cost > targetBudget) return false;
+          if (segment === "semua") return true;
+          if (segment === "kos") return item.segment === "kos" || item.cost <= Math.max(25000, targetBudget * 0.65);
+          if (segment === "keluarga") return item.segment === "keluarga" || item.cost <= targetBudget;
+          return true;
+        });
+
+        const activePool = pool.length ? pool : MENU_CATALOG.filter((m) => m.cost <= targetBudget);
+        const safePool = activePool.length ? activePool : [...MENU_CATALOG].sort((a, b) => a.cost - b.cost).slice(0, 1);
+
+        let bestPicked = [];
+        const baseSeed = dayNum * 101 + attemptIndex * 37;
+
+        for (let i = 0; i < 12; i++) {
+          const candidate = attemptSingleCombination(safePool, targetBudget, baseSeed + i * 13);
+          if (!candidate.length) continue;
+          const sig = candidate.map((m) => m.id).sort().join(",");
+          bestPicked = candidate;
+          if (!avoidSignature || sig !== avoidSignature) {
+            break;
+          }
+        }
+
+        if (!bestPicked.length) {
+          bestPicked.push(safePool[0]);
+        }
+
+        return bestPicked;
+      }
+
+      function renderRecommendations(options = {}) {
+        const forceNew = Boolean(options.forceNew);
         const targetBudget = getSanitizedBudget();
         const segment = segmentSelect.value;
         const dayNum = Number(daySelect.value) || 1;
 
         syncWaLink(targetBudget);
 
-        currentCombo = buildMenuCombination(targetBudget, segment, dayNum, seedOffset);
+        const prevSig = forceNew ? lastComboSignature : "";
+        currentCombo = buildMenuCombination(targetBudget, segment, dayNum, shuffleCounter, prevSig);
+        lastComboSignature = currentCombo.map((m) => m.id).sort().join(",");
+
         const totalCost = currentCombo.reduce((sum, item) => sum + item.cost, 0);
         const remaining = targetBudget - totalCost;
 
@@ -888,7 +920,8 @@
         totalCostDisplay.textContent = formatRupiah(totalCost);
         remainingBudgetDisplay.textContent = formatRupiah(remaining);
 
-        budgetNote.textContent = `Target ${formatRupiah(targetBudget)} disesuaikan menjadi ${currentCombo.length} menu (dari ${MENU_CATALOG.length} variasi menu tersedia) dengan estimasi total ${formatRupiah(totalCost)} (sisa ${formatRupiah(remaining)}).`;
+        const modeLabel = forceNew ? "Opsi variasi baru ditampilkan" : "Kombinasi menu disesuaikan";
+        budgetNote.textContent = `${modeLabel} untuk target ${formatRupiah(targetBudget)}: ${currentCombo.length} menu dengan estimasi total ${formatRupiah(totalCost)} (sisa ${formatRupiah(remaining)}).`;
 
         menuGrid.innerHTML = currentCombo
           .map(
@@ -932,7 +965,7 @@
           updateAccessUI();
           return;
         }
-        renderRecommendations();
+        renderRecommendations({ forceNew: false });
       });
 
       shuffleBtn.addEventListener("click", () => {
@@ -940,30 +973,30 @@
           updateAccessUI();
           return;
         }
-        seedOffset += 1;
-        renderRecommendations();
+        shuffleCounter += 1;
+        renderRecommendations({ forceNew: true });
       });
 
       budgetInput.addEventListener("input", () => {
-        seedOffset = 0;
-        renderRecommendations();
+        shuffleCounter = 0;
+        renderRecommendations({ forceNew: false });
       });
 
       budgetInput.addEventListener("change", () => {
         const cleanVal = getSanitizedBudget();
         budgetInput.value = String(cleanVal);
-        seedOffset = 0;
-        renderRecommendations();
+        shuffleCounter = 0;
+        renderRecommendations({ forceNew: false });
       });
 
       segmentSelect.addEventListener("change", () => {
-        seedOffset = 0;
-        renderRecommendations();
+        shuffleCounter = 0;
+        renderRecommendations({ forceNew: false });
       });
 
       daySelect.addEventListener("change", () => {
-        seedOffset = 0;
-        renderRecommendations();
+        shuffleCounter = 0;
+        renderRecommendations({ forceNew: false });
       });
 
       openTokenBtn.addEventListener("click", () => {
@@ -998,13 +1031,13 @@
 
         setTimeout(() => {
           updateAccessUI();
-          renderRecommendations();
+          renderRecommendations({ forceNew: false });
         }, 350);
       });
 
       // Inisialisasi awal
       ensureFirstOpenTimestamp();
-      renderRecommendations();
+      renderRecommendations({ forceNew: false });
       updateAccessUI();
     })();
   </script>
