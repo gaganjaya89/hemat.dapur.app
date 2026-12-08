@@ -162,7 +162,8 @@
     }
 
     select,
-    input[type="text"] {
+    input[type="text"],
+    input[type="number"] {
       width: 100%;
       padding: 11px 12px;
       border: 1px solid #c6d3c4;
@@ -173,9 +174,16 @@
     }
 
     select:focus,
-    input[type="text"]:focus {
+    input[type="text"]:focus,
+    input[type="number"]:focus {
       outline: 2px solid rgba(31, 111, 67, 0.25);
       border-color: var(--primary);
+    }
+
+    .field-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 5px;
     }
 
     .btn {
@@ -438,7 +446,7 @@
     <section class="card">
       <h1>Atur Menu Harian Sesuai Anggaran Dapur</h1>
       <p class="lead">
-        Pilih kategori kebutuhan dan target anggaran harian Anda (mulai Rp15.000 hingga Rp60.000) untuk mendapatkan rekomendasi kombinasi menu yang pas.
+        Ketik langsung nominal target anggaran harian Anda (misalnya Rp15.000, Rp35.000, Rp50.000, atau Rp60.000) untuk mendapatkan rekomendasi kombinasi menu yang mendekati anggaran tersebut.
       </p>
 
       <div class="controls-grid">
@@ -452,14 +460,17 @@
         </div>
 
         <div>
-          <label for="budgetSelect">Target Anggaran Harian</label>
-          <select id="budgetSelect">
-            <option value="15000">Rp15.000</option>
-            <option value="25000">Rp25.000</option>
-            <option value="35000">Rp35.000</option>
-            <option value="50000" selected>Rp50.000</option>
-            <option value="60000">Rp60.000</option>
-          </select>
+          <label for="budgetInput">Target Anggaran Harian (Rp)</label>
+          <input
+            type="number"
+            id="budgetInput"
+            min="10000"
+            max="500000"
+            step="1000"
+            value="50000"
+            placeholder="Ketik nominal, misal 50000"
+          />
+          <div class="field-hint">Bisa diketik bebas (minimal Rp10.000)</div>
         </div>
 
         <div>
@@ -497,7 +508,7 @@
 
     <section class="card">
       <h2>Rekomendasi Menu Terpilih</h2>
-      <p class="lead" id="budgetNote">Menampilkan kombinasi menu yang disesuaikan dengan anggaran pilihan Anda.</p>
+      <p class="lead" id="budgetNote">Menampilkan kombinasi menu yang disesuaikan dengan nominal anggaran Anda.</p>
       <div class="menu-grid" id="menuGrid"></div>
     </section>
 
@@ -516,7 +527,7 @@
       <span class="pill warning">Masa Uji Coba 3 Hari Berakhir</span>
       <h2 style="margin-top: 10px;">Lanjutkan Akses Penuh HematDapur PRO</h2>
       <p class="lead" style="font-size: 0.9rem;">
-        Masa uji coba gratis 3 hari telah selesai. Aktifkan lisensi PRO sekali bayar untuk membuka seluruh kombinasi menu hingga anggaran Rp60.000 dan daftar belanja lengkap.
+        Masa uji coba gratis 3 hari telah selesai. Aktifkan lisensi PRO sekali bayar untuk membuka seluruh kombinasi menu dan daftar belanja lengkap.
       </p>
 
       <div class="price-banner">
@@ -527,7 +538,7 @@
 
       <label for="tokenInput">Sudah punya token lisensi? Masukkan di sini</label>
       <div class="token-row">
-        <input type="text" id="tokenInput" placeholder="Contoh: HD45-HEMAT-01" autocomplete="off" />
+        <input type="text" id="tokenInput" placeholder="Masukkan token lisensi" autocomplete="off" />
         <button type="button" class="btn btn-primary" id="activateTokenBtn">Aktifkan</button>
       </div>
       <div class="feedback-msg" id="tokenFeedback"></div>
@@ -559,21 +570,26 @@
       const PRO_PRICE_TEXT = "Rp36.000";
       const TRIAL_DAYS = 3;
       const DAY_MS = 24 * 60 * 60 * 1000;
+      const MIN_BUDGET = 10000;
+      const DEFAULT_BUDGET = 50000;
 
       const STORAGE_KEYS = {
         FIRST_OPEN: "hematdapur_first_open",
-        PRO_TOKEN: "hematdapur_pro_token",
+        PRO_HASH: "hematdapur_pro_auth",
         MENU_HISTORY: "hematdapur_menu_history"
       };
 
-      const VALID_TOKENS = [
-        "HD45-HEMAT-01", "HD45-HEMAT-02", "HD45-HEMAT-03", "HD45-HEMAT-04", "HD45-HEMAT-05",
-        "HD45-HEMAT-06", "HD45-HEMAT-07", "HD45-HEMAT-08", "HD45-HEMAT-09", "HD45-HEMAT-10",
-        "HD45-HEMAT-11", "HD45-HEMAT-12", "HD45-HEMAT-13", "HD45-HEMAT-14", "HD45-HEMAT-15",
-        "HD45-HEMAT-16", "HD45-HEMAT-17", "HD45-HEMAT-18", "HD45-HEMAT-19", "HD45-HEMAT-20"
-      ];
+      // Hash SHA-256 untuk token uji coba: HD45-TEST-01 s.d. HD45-TEST-05
+      // Ganti daftar hash ini dengan hasil SHA-256 dari token resmi Anda.
+      const ALLOWED_TOKEN_HASHES = new Set([
+        "322e4f1695e925195e4c2a3a5798b4e3c538c5a09d0b1a92b0df35d2f2b82b71",
+        "1f74bc7281fd869eb0dc6d2fc4d8a35c86b81d484369bb0479d4b5f0bc25d62d",
+        "f8e7e99f33f4a1994c79a41695c6864f9df380cb9f01b48f5a4f784830b58d35",
+        "9e9aa5a9165b59546722d972c4ec6c8e0f104925782d57c058320eb3f8d72767",
+        "3b75c17d4f69bb4016b1f277c72f7b1f0cced5888f9e7f3a6024107b7fc4a29d"
+      ]);
 
-      // Katalog menu dengan variasi harga rendah, menengah, hingga porsi 50rb-60rb
+      // 18 variasi menu (gabungan kos/praktis & keluarga harian)
       const MENU_CATALOG = [
         {
           id: "kos_01",
@@ -590,18 +606,39 @@
           ingredients: ["Tahu putih", "Tempe papan kecil", "Gula merah, kecap & cabai"]
         },
         {
-          id: "kel_01",
-          title: "Sop Sayur Wortel Kol + Bakso Sapi",
-          segment: "keluarga",
-          cost: 22000,
-          ingredients: ["Wortel & kol", "Bakso 6 butir", "Bawang putih, seledri & kaldu"]
-        },
-        {
           id: "kos_03",
           title: "Ayam Suwir Kemangi + Nasi Hangat",
           segment: "kos",
           cost: 24000,
           ingredients: ["Dada ayam fillet 150g", "Daun kemangi", "Bawang merah, bawang putih & cabai"]
+        },
+        {
+          id: "kos_04",
+          title: "Orak-Arik Telur Wortel + Tempe Goreng Tepung",
+          segment: "kos",
+          cost: 17000,
+          ingredients: ["2 butir telur", "Wortel & tempe", "Tepung bumbu & bawang putih"]
+        },
+        {
+          id: "kos_05",
+          title: "Sarden Tumis Bawang Cabai + Cah Sawi",
+          segment: "kos",
+          cost: 21000,
+          ingredients: ["Sarden kaleng kecil", "Sawi hijau 150g", "Bawang merah, bawang putih & cabai"]
+        },
+        {
+          id: "kos_06",
+          title: "Nasi Goreng Kampung Telur + Timun Tomat",
+          segment: "kos",
+          cost: 18000,
+          ingredients: ["Nasi 1 porsi", "1 butir telur", "Bawang putih, kecap & terasi"]
+        },
+        {
+          id: "kel_01",
+          title: "Sop Sayur Wortel Kol + Bakso Sapi",
+          segment: "keluarga",
+          cost: 22000,
+          ingredients: ["Wortel & kol", "Bakso 6 butir", "Bawang putih, seledri & kaldu"]
         },
         {
           id: "kel_02",
@@ -644,11 +681,46 @@
           segment: "keluarga",
           cost: 29000,
           ingredients: ["3 butir telur", "Kacang panjang & tempe", "Santan encer & bumbu gulai"]
+        },
+        {
+          id: "kel_08",
+          title: "Sayur Lodeh Labu Siam & Kacang + Ikan Asin",
+          segment: "keluarga",
+          cost: 23000,
+          ingredients: ["Labu siam & kacang panjang", "Ikan asin kapas", "Santan encer & bumbu lodeh"]
+        },
+        {
+          id: "kel_09",
+          title: "Tumis Tauge Tahu Kuning + Perkedel Kentang",
+          segment: "keluarga",
+          cost: 19000,
+          ingredients: ["Tauge & tahu kuning", "Kentang 250g", "Daun bawang, seledri & bawang"]
+        },
+        {
+          id: "kel_10",
+          title: "Balado Terong Ungu + Telur Ceplok Kecap",
+          segment: "keluarga",
+          cost: 20000,
+          ingredients: ["2 buah terong ungu", "3 butir telur", "Cabai merah, tomat & bawang"]
+        },
+        {
+          id: "kel_11",
+          title: "Soto Ayam Bening Suwir + Tauge & Kol",
+          segment: "keluarga",
+          cost: 27000,
+          ingredients: ["Daging ayam 200g", "Tauge, kol & seledri", "Kunyit, jahe, serai & bawang"]
+        },
+        {
+          id: "kel_12",
+          title: "Tumis Buncis Wortel Daging Cincang",
+          segment: "keluarga",
+          cost: 31000,
+          ingredients: ["Daging sapi cincang 120g", "Buncis & wortel", "Bawang putih, saus tiram & merica"]
         }
       ];
 
       const segmentSelect = document.getElementById("segmentSelect");
-      const budgetSelect = document.getElementById("budgetSelect");
+      const budgetInput = document.getElementById("budgetInput");
       const daySelect = document.getElementById("daySelect");
       const generateBtn = document.getElementById("generateBtn");
       const shuffleBtn = document.getElementById("shuffleBtn");
@@ -673,13 +745,30 @@
         return "Rp" + Math.round(num).toLocaleString("id-ID");
       }
 
-      function getSavedToken() {
-        return (localStorage.getItem(STORAGE_KEYS.PRO_TOKEN) || "").trim().toUpperCase();
+      function getSanitizedBudget() {
+        const cleaned = String(budgetInput.value || "").replace(/[^0-9]/g, "");
+        const parsed = Number(cleaned);
+        if (!cleaned || Number.isNaN(parsed) || parsed < MIN_BUDGET) {
+          return DEFAULT_BUDGET;
+        }
+        return parsed;
+      }
+
+      async function sha256Hex(plainText) {
+        const encoder = new TextEncoder();
+        const data = encoder.encode(plainText);
+        const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+        const hashArray = Array.from(new Uint8Array(hashBuffer));
+        return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
+      }
+
+      function getSavedAuthHash() {
+        return (localStorage.getItem(STORAGE_KEYS.PRO_HASH) || "").trim().toLowerCase();
       }
 
       function isProActive() {
-        const saved = getSavedToken();
-        return Boolean(saved && VALID_TOKENS.includes(saved));
+        const savedHash = getSavedAuthHash();
+        return Boolean(savedHash && ALLOWED_TOKEN_HASHES.has(savedHash));
       }
 
       function ensureFirstOpenTimestamp() {
@@ -701,7 +790,7 @@
       }
 
       function syncWaLink(budgetVal) {
-        const message = `Halo Admin HematDapur, saya ingin membeli token lisensi PRO seharga ${PRO_PRICE_TEXT} (rencana anggaran harian ${formatRupiah(budgetVal)}).`;
+        const message = `Halo Admin HematDapur, saya ingin membeli token lisensi PRO seharga ${PRO_PRICE_TEXT} (target anggaran harian ${formatRupiah(budgetVal)}).`;
         waOrderLink.href = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(message)}`;
       }
 
@@ -729,58 +818,63 @@
         }
       }
 
-      // Membangun kombinasi menu yang mengisi target budget (termasuk 50.000 dan 60.000)
       function buildMenuCombination(targetBudget, segment, dayNum, extraOffset) {
         const pool = MENU_CATALOG.filter((item) => {
+          if (item.cost > targetBudget) return false;
           if (segment === "semua") return true;
-          if (segment === "kos") return item.segment === "kos" || item.cost <= 25000;
-          if (segment === "keluarga") return item.segment === "keluarga" || item.cost >= 15000;
+          if (segment === "kos") return item.segment === "kos" || item.cost <= Math.max(25000, targetBudget * 0.6);
+          if (segment === "keluarga") return item.segment === "keluarga" || item.cost <= targetBudget;
           return true;
         });
 
-        const basePool = pool.length ? pool : MENU_CATALOG;
+        const basePool = pool.length ? pool : MENU_CATALOG.filter((m) => m.cost <= targetBudget);
+        const fallbackPool = basePool.length ? basePool : [...MENU_CATALOG].sort((a, b) => a.cost - b.cost).slice(0, 1);
+
         const rotated = [];
-        const startIdx = ((dayNum - 1) * 2 + extraOffset) % basePool.length;
-        for (let i = 0; i < basePool.length; i++) {
-          rotated.push(basePool[(startIdx + i) % basePool.length]);
+        const startIdx = ((dayNum - 1) * 3 + extraOffset) % fallbackPool.length;
+        for (let i = 0; i < fallbackPool.length; i++) {
+          rotated.push(fallbackPool[(startIdx + i) % fallbackPool.length]);
         }
 
+        const byHighCost = [...rotated].sort((a, b) => b.cost - a.cost);
         const picked = [];
         let runningTotal = 0;
 
-        // Pilih item hingga mendekati targetBudget tanpa melebihi targetBudget
-        for (const candidate of rotated) {
-          if (picked.some((p) => p.id === candidate.id)) continue;
-          if (runningTotal + candidate.cost <= targetBudget) {
-            picked.push(candidate);
-            runningTotal += candidate.cost;
+        for (const item of byHighCost) {
+          if (picked.some((p) => p.id === item.id)) continue;
+          if (runningTotal + item.cost <= targetBudget) {
+            picked.push(item);
+            runningTotal += item.cost;
           }
-          if (picked.length >= 3 && runningTotal >= targetBudget * 0.72) {
+          if (runningTotal >= targetBudget * 0.88 && picked.length >= 2) {
             break;
           }
         }
 
-        // Jika anggaran besar (50rb/60rb) dan total masih jauh di bawah target, cek ulang seluruh katalog
-        if (targetBudget >= 50000 && runningTotal < targetBudget * 0.75) {
-          for (const item of MENU_CATALOG) {
-            if (picked.some((p) => p.id === item.id)) continue;
-            if (runningTotal + item.cost <= targetBudget) {
-              picked.push(item);
-              runningTotal += item.cost;
-            }
+        let improved = true;
+        while (improved && picked.length < 4) {
+          improved = false;
+          const remaining = targetBudget - runningTotal;
+          const fitting = rotated
+            .filter((item) => !picked.some((p) => p.id === item.id) && item.cost <= remaining)
+            .sort((a, b) => b.cost - a.cost);
+
+          if (fitting.length > 0) {
+            picked.push(fitting[0]);
+            runningTotal += fitting[0].cost;
+            improved = true;
           }
         }
 
         if (!picked.length) {
-          const cheapest = [...MENU_CATALOG].sort((a, b) => a.cost - b.cost)[0];
-          picked.push(cheapest);
+          picked.push(fallbackPool[0]);
         }
 
         return picked;
       }
 
       function renderRecommendations() {
-        const targetBudget = Number(budgetSelect.value) || 50000;
+        const targetBudget = getSanitizedBudget();
         const segment = segmentSelect.value;
         const dayNum = Number(daySelect.value) || 1;
 
@@ -794,11 +888,7 @@
         totalCostDisplay.textContent = formatRupiah(totalCost);
         remainingBudgetDisplay.textContent = formatRupiah(remaining);
 
-        if (targetBudget >= 50000) {
-          budgetNote.textContent = `Anggaran ${formatRupiah(targetBudget)} dioptimalkan untuk kombinasi ${currentCombo.length} menu (total ${formatRupiah(totalCost)}) agar porsi dan variasi bahan sesuai target anggaran.`;
-        } else {
-          budgetNote.textContent = `Menampilkan ${currentCombo.length} menu dengan total estimasi ${formatRupiah(totalCost)} dari anggaran ${formatRupiah(targetBudget)}.`;
-        }
+        budgetNote.textContent = `Target ${formatRupiah(targetBudget)} disesuaikan menjadi ${currentCombo.length} menu (dari ${MENU_CATALOG.length} variasi menu tersedia) dengan estimasi total ${formatRupiah(totalCost)} (sisa ${formatRupiah(remaining)}).`;
 
         menuGrid.innerHTML = currentCombo
           .map(
@@ -854,7 +944,14 @@
         renderRecommendations();
       });
 
-      budgetSelect.addEventListener("change", () => {
+      budgetInput.addEventListener("input", () => {
+        seedOffset = 0;
+        renderRecommendations();
+      });
+
+      budgetInput.addEventListener("change", () => {
+        const cleanVal = getSanitizedBudget();
+        budgetInput.value = String(cleanVal);
         seedOffset = 0;
         renderRecommendations();
       });
@@ -873,27 +970,29 @@
         tokenFeedback.textContent = "";
         tokenFeedback.className = "feedback-msg";
         if (isProActive()) {
-          tokenFeedback.textContent = `Token aktif: ${getSavedToken()}`;
+          tokenFeedback.textContent = "Lisensi PRO sedang aktif di perangkat ini.";
           tokenFeedback.className = "feedback-msg ok";
         }
         paywallOverlay.classList.add("active");
       });
 
-      activateTokenBtn.addEventListener("click", () => {
+      activateTokenBtn.addEventListener("click", async () => {
         const entered = (tokenInput.value || "").trim().toUpperCase();
         if (!entered) {
-          tokenFeedback.textContent = "Silakan masukkan kode token HD45 terlebih dahulu.";
+          tokenFeedback.textContent = "Silakan masukkan token lisensi terlebih dahulu.";
           tokenFeedback.className = "feedback-msg error";
           return;
         }
 
-        if (!VALID_TOKENS.includes(entered)) {
-          tokenFeedback.textContent = "Token tidak dikenali. Periksa kembali penulisan token HD45 Anda.";
+        const enteredHash = await sha256Hex(entered);
+        if (!ALLOWED_TOKEN_HASHES.has(enteredHash)) {
+          tokenFeedback.textContent = "Token tidak dikenali. Periksa kembali penulisan token Anda.";
           tokenFeedback.className = "feedback-msg error";
           return;
         }
 
-        localStorage.setItem(STORAGE_KEYS.PRO_TOKEN, entered);
+        localStorage.setItem(STORAGE_KEYS.PRO_HASH, enteredHash);
+        tokenInput.value = "";
         tokenFeedback.textContent = "Token valid! Fitur PRO HematDapur berhasil diaktifkan.";
         tokenFeedback.className = "feedback-msg ok";
 
