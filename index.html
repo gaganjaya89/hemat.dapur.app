@@ -271,7 +271,7 @@
 
     .menu-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 14px;
       margin-top: 16px;
     }
@@ -311,6 +311,31 @@
     .ingredients {
       font-size: 0.88rem;
       color: var(--muted);
+    }
+
+    .cooking-box {
+      background: #f8faf7;
+      border: 1px solid #e1eadf;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    .cooking-title {
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      margin-bottom: 4px;
+    }
+
+    .cooking-steps {
+      padding-left: 18px;
+      margin: 0;
+    }
+
+    .cooking-steps li {
+      margin-bottom: 3px;
     }
 
     .pro-section {
@@ -450,7 +475,7 @@
     <section class="card">
       <h1>Atur Menu Harian Sesuai Anggaran Dapur</h1>
       <p class="lead">
-        Ketik langsung nominal target anggaran harian Anda (misalnya Rp15.000, Rp35.000, Rp50.000, atau Rp60.000) untuk mendapatkan rekomendasi kombinasi menu yang mendekati anggaran tersebut.
+        Ketik langsung nominal target anggaran harian Anda (misalnya Rp15.000, Rp35.000, Rp50.000, atau Rp60.000) untuk mendapatkan rekomendasi kombinasi menu, bahan, dan cara memasak yang pas.
       </p>
 
       <div class="controls-grid">
@@ -511,7 +536,7 @@
     </section>
 
     <section class="card">
-      <h2>Rekomendasi Menu Terpilih</h2>
+      <h2>Rekomendasi Menu & Cara Memasak</h2>
       <p class="lead" id="budgetNote">Menampilkan kombinasi menu yang disesuaikan dengan nominal anggaran Anda.</p>
       <div class="menu-grid" id="menuGrid"></div>
     </section>
@@ -597,449 +622,162 @@
           title: "Telur Dadar Daun Bawang + Tumis Buncis",
           segment: "kos",
           cost: 15000,
-          ingredients: ["2 butir telur", "Buncis 150g", "Daun bawang & bumbu dasar"]
+          ingredients: ["2 butir telur", "Buncis 150g", "Daun bawang & bumbu dasar"],
+          cookingSteps: [
+            "Kocok telur bersama irisan daun bawang, garam, dan merica, lalu dadar hingga matang kecokelatan.",
+            "Tumis bawang putih dan buncis potong serong dengan sedikit air hingga empuk dan berbumbu."
+          ]
         },
         {
           id: "kos_02",
           title: "Tahu Tempe Bacem + Sambal Terasi",
           segment: "kos",
           cost: 16000,
-          ingredients: ["Tahu putih", "Tempe papan kecil", "Gula merah, kecap & cabai"]
+          ingredients: ["Tahu putih", "Tempe papan kecil", "Gula merah, kecap & cabai"],
+          cookingSteps: [
+            "Rebus tahu dan tempe dengan bumbu halus, gula merah, kecap manis, dan air hingga meresap dan menyusut.",
+            "Goreng sebentar bila suka tekstur lebih garing, lalu sajikan bersama sambal terasi segar."
+          ]
         },
         {
           id: "kos_03",
           title: "Ayam Suwir Kemangi + Nasi Hangat",
           segment: "kos",
           cost: 24000,
-          ingredients: ["Dada ayam fillet 150g", "Daun kemangi", "Bawang merah, bawang putih & cabai"]
+          ingredients: ["Dada ayam fillet 150g", "Daun kemangi", "Bawang merah, bawang putih & cabai"],
+          cookingSteps: [
+            "Rebus dada ayam hingga matang, tiriskan, lalu suwir-suwir sesuai selera.",
+            "Tumis bawang merah, bawang putih, dan cabai, masukkan ayam suwir, beri sedikit bumbu, lalu aduk daun kemangi sesaat sebelum angkat."
+          ]
         },
         {
           id: "kos_04",
           title: "Orak-Arik Telur Wortel + Tempe Goreng Tepung",
           segment: "kos",
           cost: 17000,
-          ingredients: ["2 butir telur", "Wortel & tempe", "Tepung bumbu & bawang putih"]
+          ingredients: ["2 butir telur", "Wortel & tempe", "Tepung bumbu & bawang putih"],
+          cookingSteps: [
+            "Tumis bawang putih, masukkan irisan wortel tipis dan telur, lalu orak-arik hingga matang.",
+            "Celupkan potongan tempe ke adonan tepung bumbu dan goreng hingga keemasan."
+          ]
         },
         {
           id: "kos_05",
           title: "Sarden Tumis Bawang Cabai + Cah Sawi",
           segment: "kos",
           cost: 21000,
-          ingredients: ["Sarden kaleng kecil", "Sawi hijau 150g", "Bawang merah, bawang putih & cabai"]
+          ingredients: ["Sarden kaleng kecil", "Sawi hijau 150g", "Bawang merah, bawang putih & cabai"],
+          cookingSteps: [
+            "Tumis bawang merah, bawang putih, dan cabai hingga harum, lalu tuang sarden beserta sausnya dan masak hingga mendidih.",
+            "Di wajan lain, tumis cepat sawi hijau dengan bawang putih dan garam agar tetap renyah."
+          ]
         },
         {
           id: "kos_06",
           title: "Nasi Goreng Kampung Telur + Timun Tomat",
           segment: "kos",
           cost: 18000,
-          ingredients: ["Nasi 1 porsi", "1 butir telur", "Bawang putih, kecap & terasi"]
+          ingredients: ["Nasi 1 porsi", "1 butir telur", "Bawang putih, kecap & terasi"],
+          cookingSteps: [
+            "Tumis bawang putih dan terasi hingga harum, sisihkan ke pinggir wajan lalu orak-arik telur.",
+            "Masukkan nasi, beri kecap manis dan garam, aduk rata hingga panas dan sajikan dengan irisan timun serta tomat."
+          ]
         },
         {
           id: "kel_01",
           title: "Sop Sayur Wortel Kol + Bakso Sapi",
           segment: "keluarga",
           cost: 22000,
-          ingredients: ["Wortel & kol", "Bakso 6 butir", "Bawang putih, seledri & kaldu"]
+          ingredients: ["Wortel & kol", "Bakso 6 butir", "Bawang putih, seledri & kaldu"],
+          cookingSteps: [
+            "Didihkan air bersama bawang putih geprek dan potongan wortel hingga setengah empuk.",
+            "Masukkan irisan kol dan bakso sapi, bumbui garam, merica, serta kaldu, lalu taburi daun bawang dan seledri."
+          ]
         },
         {
           id: "kel_02",
           title: "Capcay Sayur Bakso & Telur Puyuh",
           segment: "keluarga",
           cost: 25000,
-          ingredients: ["Sawi hijau, wortel, kembang kol", "Telur puyuh 8 butir", "Saus tiram & bawang putih"]
+          ingredients: ["Sawi hijau, wortel, kembang kol", "Telur puyuh 8 butir", "Saus tiram & bawang putih"],
+          cookingSteps: [
+            "Tumis bawang putih hingga harum, masukkan wortel dan kembang kol dengan sedikit air.",
+            "Tambahkan bakso, telur puyuh rebus, saus tiram, dan sawi hijau, masak sebentar hingga kuah mengental ringan."
+          ]
         },
         {
           id: "kel_03",
           title: "Ayam Ungkep Goreng + Tahu Tempe + Lalapan",
           segment: "keluarga",
           cost: 28000,
-          ingredients: ["Potongan ayam 250g", "Tahu & tempe", "Bumbu ungkep kuning & sambal"]
+          ingredients: ["Potongan ayam 250g", "Tahu & tempe", "Bumbu ungkep kuning & sambal"],
+          cookingSteps: [
+            "Ungkep potongan ayam, tahu, dan tempe dengan bumbu kuning serta air hingga empuk dan bumbu meresap.",
+            "Goreng dalam minyak panas hingga kecokelatan dan sajikan bersama lalapan serta sambal."
+          ]
         },
         {
           id: "kel_04",
           title: "Semur Telur & Tahu + Tumis Kangkung",
           segment: "keluarga",
           cost: 24000,
-          ingredients: ["3 butir telur & tahu", "Kangkung 2 ikat", "Kecap manis, pala & bawang"]
+          ingredients: ["3 butir telur & tahu", "Kangkung 2 ikat", "Kecap manis, pala & bawang"],
+          cookingSteps: [
+            "Tumis bawang merah, bawang putih, dan sedikit pala, lalu masukkan telur rebus, tahu, kecap manis, dan air hingga meresap.",
+            "Tumis kangkung dengan api sedang-besar dan bumbu bawang putih sebentar saja agar warnanya tetap hijau segar."
+          ]
         },
         {
           id: "kel_05",
           title: "Pepes Tahu Jamur + Ikan Kembung Goreng",
           segment: "keluarga",
           cost: 30000,
-          ingredients: ["2 ekor ikan kembung", "Tahu & jamur tiram", "Daun pisang & bumbu rempah"]
+          ingredients: ["2 ekor ikan kembung", "Tahu & jamur tiram", "Daun pisang & bumbu rempah"],
+          cookingSteps: [
+            "Campur tahu hancur, suwiran jamur tiram, dan bumbu rempah, bungkus daun pisang, lalu kukus sekitar 20 menit.",
+            "Lumuri ikan kembung dengan garam/kunyit lalu goreng hingga matang dan garing."
+          ]
         },
         {
           id: "kel_06",
           title: "Ayam Kecap Pedas Manis + Cah Pakcoy",
           segment: "keluarga",
           cost: 32000,
-          ingredients: ["Ayam paha/sayap 300g", "Pakcoy 250g", "Kecap, bawang bombai & cabai"]
+          ingredients: ["Ayam paha/sayap 300g", "Pakcoy 250g", "Kecap, bawang bombai & cabai"],
+          cookingSteps: [
+            "Tumis bawang bombai, bawang putih, dan cabai, masukkan potongan ayam hingga berubah warna.",
+            "Tambahkan kecap manis dan sedikit air, masak hingga matang dan mengkilap; dampingi dengan cah pakcoy bawang putih."
+          ]
         },
         {
           id: "kel_07",
           title: "Gulai Telur & Kacang Panjang + Tempe Mendoan",
           segment: "keluarga",
           cost: 29000,
-          ingredients: ["3 butir telur", "Kacang panjang & tempe", "Santan encer & bumbu gulai"]
+          ingredients: ["3 butir telur", "Kacang panjang & tempe", "Santan encer & bumbu gulai"],
+          cookingSteps: [
+            "Masak bumbu gulai dan santan encer sambil diaduk perlahan hingga mendidih, lalu masukkan telur rebus dan potongan kacang panjang hingga matang.",
+            "Goreng irisan tipis tempe berbalut adonan tepung dan daun bawang setengah matang (mendoan)."
+          ]
         },
         {
           id: "kel_08",
           title: "Sayur Lodeh Labu Siam & Kacang + Ikan Asin",
           segment: "keluarga",
           cost: 23000,
-          ingredients: ["Labu siam & kacang panjang", "Ikan asin kapas", "Santan encer & bumbu lodeh"]
+          ingredients: ["Labu siam & kacang panjang", "Ikan asin kapas", "Santan encer & bumbu lodeh"],
+          cookingSteps: [
+            "Rebus potongan labu siam dan kacang panjang dalam bumbu lodeh serta santan encer hingga empuk dan gurih.",
+            "Goreng ikan asin kapas hingga matang dan renyah sebagai pelengkap."
+          ]
         },
         {
           id: "kel_09",
           title: "Tumis Tauge Tahu Kuning + Perkedel Kentang",
           segment: "keluarga",
           cost: 19000,
-          ingredients: ["Tauge & tahu kuning", "Kentang 250g", "Daun bawang, seledri & bawang"]
-        },
-        {
-          id: "kel_10",
-          title: "Balado Terong Ungu + Telur Ceplok Kecap",
-          segment: "keluarga",
-          cost: 20000,
-          ingredients: ["2 buah terong ungu", "3 butir telur", "Cabai merah, tomat & bawang"]
-        },
-        {
-          id: "kel_11",
-          title: "Soto Ayam Bening Suwir + Tauge & Kol",
-          segment: "keluarga",
-          cost: 27000,
-          ingredients: ["Daging ayam 200g", "Tauge, kol & seledri", "Kunyit, jahe, serai & bawang"]
-        },
-        {
-          id: "kel_12",
-          title: "Tumis Buncis Wortel Daging Cincang",
-          segment: "keluarga",
-          cost: 31000,
-          ingredients: ["Daging sapi cincang 120g", "Buncis & wortel", "Bawang putih, saus tiram & merica"]
-        }
-      ];
-
-      const segmentSelect = document.getElementById("segmentSelect");
-      const budgetInput = document.getElementById("budgetInput");
-      const daySelect = document.getElementById("daySelect");
-      const generateBtn = document.getElementById("generateBtn");
-      const shuffleBtn = document.getElementById("shuffleBtn");
-      const menuGrid = document.getElementById("menuGrid");
-      const shoppingList = document.getElementById("shoppingList");
-      const targetBudgetDisplay = document.getElementById("targetBudgetDisplay");
-      const totalCostDisplay = document.getElementById("totalCostDisplay");
-      const remainingBudgetDisplay = document.getElementById("remainingBudgetDisplay");
-      const budgetNote = document.getElementById("budgetNote");
-      const statusBadge = document.getElementById("statusBadge");
-      const openTokenBtn = document.getElementById("openTokenBtn");
-      const paywallOverlay = document.getElementById("paywallOverlay");
-      const tokenInput = document.getElementById("tokenInput");
-      const activateTokenBtn = document.getElementById("activateTokenBtn");
-      const tokenFeedback = document.getElementById("tokenFeedback");
-      const waOrderLink = document.getElementById("waOrderLink");
-
-      let currentCombo = [];
-      let shuffleCounter = 0;
-      let lastComboSignature = "";
-
-      function formatRupiah(num) {
-        return "Rp" + Math.round(num).toLocaleString("id-ID");
-      }
-
-      function getSanitizedBudget() {
-        const cleaned = String(budgetInput.value || "").replace(/[^0-9]/g, "");
-        const parsed = Number(cleaned);
-        if (!cleaned || Number.isNaN(parsed) || parsed < MIN_BUDGET) {
-          return DEFAULT_BUDGET;
-        }
-        return parsed;
-      }
-
-      async function sha256Hex(plainText) {
-        const encoder = new TextEncoder();
-        const data = encoder.encode(plainText);
-        const hashBuffer = await crypto.subtle.digest("SHA-256", data);
-        const hashArray = Array.from(new Uint8Array(hashBuffer));
-        return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
-      }
-
-      function getSavedAuthHash() {
-        return (localStorage.getItem(STORAGE_KEYS.PRO_HASH) || "").trim().toLowerCase();
-      }
-
-      function isProActive() {
-        const savedHash = getSavedAuthHash();
-        return Boolean(savedHash && ALLOWED_TOKEN_HASHES.has(savedHash));
-      }
-
-      function ensureFirstOpenTimestamp() {
-        const raw = localStorage.getItem(STORAGE_KEYS.FIRST_OPEN);
-        const parsed = Number(raw);
-        if (!raw || Number.isNaN(parsed) || parsed <= 0) {
-          const now = Date.now();
-          localStorage.setItem(STORAGE_KEYS.FIRST_OPEN, String(now));
-          return now;
-        }
-        return parsed;
-      }
-
-      function isTrialExpired() {
-        if (isProActive()) return false;
-        const firstOpen = ensureFirstOpenTimestamp();
-        const elapsedDays = (Date.now() - firstOpen) / DAY_MS;
-        return elapsedDays >= TRIAL_DAYS;
-      }
-
-      function syncWaLink(budgetVal) {
-        const message = `Halo Admin HematDapur, saya ingin membeli token lisensi PRO seharga ${PRO_PRICE_TEXT} (target anggaran harian ${formatRupiah(budgetVal)}).`;
-        waOrderLink.href = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(message)}`;
-      }
-
-      function updateAccessUI() {
-        const pro = isProActive();
-        const expired = isTrialExpired();
-
-        if (pro) {
-          statusBadge.textContent = "PRO Aktif";
-          statusBadge.className = "pill pro";
-          openTokenBtn.textContent = "Lisensi PRO Aktif";
-          paywallOverlay.classList.remove("active");
-        } else if (expired) {
-          statusBadge.textContent = "Trial Habis • Perlu Token";
-          statusBadge.className = "pill warning";
-          openTokenBtn.textContent = "Buka Akses PRO";
-          paywallOverlay.classList.add("active");
-        } else {
-          const firstOpen = ensureFirstOpenTimestamp();
-          const daysLeft = Math.max(1, Math.ceil(TRIAL_DAYS - (Date.now() - firstOpen) / DAY_MS));
-          statusBadge.textContent = `Trial Sisa ${daysLeft} Hari`;
-          statusBadge.className = "pill warning";
-          openTokenBtn.textContent = "Punya Token PRO?";
-          paywallOverlay.classList.remove("active");
-        }
-      }
-
-      function seededShuffle(list, seed) {
-        const arr = [...list];
-        let state = (seed * 9301 + 49297) % 233280;
-        for (let i = arr.length - 1; i > 0; i--) {
-          state = (state * 9301 + 49297) % 233280;
-          const rnd = state / 233280;
-          const j = Math.floor(rnd * (i + 1));
-          [arr[i], arr[j]] = [arr[j], arr[i]];
-        }
-        return arr;
-      }
-
-      function attemptSingleCombination(pool, targetBudget, seed) {
-        const shuffled = seededShuffle(pool, seed);
-        const picked = [];
-        let runningTotal = 0;
-
-        // Pilih campuran item secara acak-terarah agar tetap efisien mendekati targetBudget
-        for (const item of shuffled) {
-          if (picked.some((p) => p.id === item.id)) continue;
-          if (runningTotal + item.cost <= targetBudget) {
-            picked.push(item);
-            runningTotal += item.cost;
-          }
-          if (picked.length >= 3 && runningTotal >= targetBudget * 0.78) {
-            break;
-          }
-        }
-
-        // Tambah item yang paling pas mengisi sisa anggaran (<= targetBudget)
-        let added = true;
-        while (added && picked.length < 4) {
-          added = false;
-          const remaining = targetBudget - runningTotal;
-          const fitting = seededShuffle(
-            pool.filter((item) => !picked.some((p) => p.id === item.id) && item.cost <= remaining),
-            seed + picked.length * 17
-          ).sort((a, b) => b.cost - a.cost);
-
-          if (fitting.length > 0) {
-            picked.push(fitting[0]);
-            runningTotal += fitting[0].cost;
-            added = true;
-          }
-        }
-
-        return picked;
-      }
-
-      function buildMenuCombination(targetBudget, segment, dayNum, attemptIndex, avoidSignature) {
-        const pool = MENU_CATALOG.filter((item) => {
-          if (item.cost > targetBudget) return false;
-          if (segment === "semua") return true;
-          if (segment === "kos") return item.segment === "kos" || item.cost <= Math.max(25000, targetBudget * 0.65);
-          if (segment === "keluarga") return item.segment === "keluarga" || item.cost <= targetBudget;
-          return true;
-        });
-
-        const activePool = pool.length ? pool : MENU_CATALOG.filter((m) => m.cost <= targetBudget);
-        const safePool = activePool.length ? activePool : [...MENU_CATALOG].sort((a, b) => a.cost - b.cost).slice(0, 1);
-
-        let bestPicked = [];
-        const baseSeed = dayNum * 101 + attemptIndex * 37;
-
-        for (let i = 0; i < 12; i++) {
-          const candidate = attemptSingleCombination(safePool, targetBudget, baseSeed + i * 13);
-          if (!candidate.length) continue;
-          const sig = candidate.map((m) => m.id).sort().join(",");
-          bestPicked = candidate;
-          if (!avoidSignature || sig !== avoidSignature) {
-            break;
-          }
-        }
-
-        if (!bestPicked.length) {
-          bestPicked.push(safePool[0]);
-        }
-
-        return bestPicked;
-      }
-
-      function renderRecommendations(options = {}) {
-        const forceNew = Boolean(options.forceNew);
-        const targetBudget = getSanitizedBudget();
-        const segment = segmentSelect.value;
-        const dayNum = Number(daySelect.value) || 1;
-
-        syncWaLink(targetBudget);
-
-        const prevSig = forceNew ? lastComboSignature : "";
-        currentCombo = buildMenuCombination(targetBudget, segment, dayNum, shuffleCounter, prevSig);
-        lastComboSignature = currentCombo.map((m) => m.id).sort().join(",");
-
-        const totalCost = currentCombo.reduce((sum, item) => sum + item.cost, 0);
-        const remaining = targetBudget - totalCost;
-
-        targetBudgetDisplay.textContent = formatRupiah(targetBudget);
-        totalCostDisplay.textContent = formatRupiah(totalCost);
-        remainingBudgetDisplay.textContent = formatRupiah(remaining);
-
-        const modeLabel = forceNew ? "Opsi variasi baru ditampilkan" : "Kombinasi menu disesuaikan";
-        budgetNote.textContent = `${modeLabel} untuk target ${formatRupiah(targetBudget)}: ${currentCombo.length} menu dengan estimasi total ${formatRupiah(totalCost)} (sisa ${formatRupiah(remaining)}).`;
-
-        menuGrid.innerHTML = currentCombo
-          .map(
-            (item) => `
-          <article class="menu-card">
-            <div>
-              <div class="menu-meta">
-                <span class="tag">${item.segment === "kos" ? "Praktis / Kos" : "Keluarga"}</span>
-                <span class="price-tag">${formatRupiah(item.cost)}</span>
-              </div>
-              <h3 style="margin-top: 8px;">${item.title}</h3>
-              <p class="ingredients">${item.ingredients.join(" • ")}</p>
-            </div>
-          </article>
-        `
-          )
-          .join("");
-
-        const mergedIngredients = [];
-        currentCombo.forEach((item) => {
-          item.ingredients.forEach((ing) => {
-            if (!mergedIngredients.includes(ing)) {
-              mergedIngredients.push(ing);
-            }
-          });
-        });
-
-        shoppingList.innerHTML = [
-          ...mergedIngredients.map((ing) => `<li>${ing}</li>`),
-          `<li><strong>Total estimasi belanja:</strong> ${formatRupiah(totalCost)} (sisa ${formatRupiah(remaining)} dari target ${formatRupiah(targetBudget)})</li>`
-        ].join("");
-
-        localStorage.setItem(
-          STORAGE_KEYS.MENU_HISTORY,
-          JSON.stringify(currentCombo.map((m) => m.id))
-        );
-      }
-
-      generateBtn.addEventListener("click", () => {
-        if (isTrialExpired()) {
-          updateAccessUI();
-          return;
-        }
-        renderRecommendations({ forceNew: false });
-      });
-
-      shuffleBtn.addEventListener("click", () => {
-        if (isTrialExpired()) {
-          updateAccessUI();
-          return;
-        }
-        shuffleCounter += 1;
-        renderRecommendations({ forceNew: true });
-      });
-
-      budgetInput.addEventListener("input", () => {
-        shuffleCounter = 0;
-        renderRecommendations({ forceNew: false });
-      });
-
-      budgetInput.addEventListener("change", () => {
-        const cleanVal = getSanitizedBudget();
-        budgetInput.value = String(cleanVal);
-        shuffleCounter = 0;
-        renderRecommendations({ forceNew: false });
-      });
-
-      segmentSelect.addEventListener("change", () => {
-        shuffleCounter = 0;
-        renderRecommendations({ forceNew: false });
-      });
-
-      daySelect.addEventListener("change", () => {
-        shuffleCounter = 0;
-        renderRecommendations({ forceNew: false });
-      });
-
-      openTokenBtn.addEventListener("click", () => {
-        tokenFeedback.textContent = "";
-        tokenFeedback.className = "feedback-msg";
-        if (isProActive()) {
-          tokenFeedback.textContent = "Lisensi PRO sedang aktif di perangkat ini.";
-          tokenFeedback.className = "feedback-msg ok";
-        }
-        paywallOverlay.classList.add("active");
-      });
-
-      activateTokenBtn.addEventListener("click", async () => {
-        const entered = (tokenInput.value || "").trim().toUpperCase();
-        if (!entered) {
-          tokenFeedback.textContent = "Silakan masukkan token lisensi terlebih dahulu.";
-          tokenFeedback.className = "feedback-msg error";
-          return;
-        }
-
-        const enteredHash = await sha256Hex(entered);
-        if (!ALLOWED_TOKEN_HASHES.has(enteredHash)) {
-          tokenFeedback.textContent = "Token tidak dikenali. Periksa kembali penulisan token Anda.";
-          tokenFeedback.className = "feedback-msg error";
-          return;
-        }
-
-        localStorage.setItem(STORAGE_KEYS.PRO_HASH, enteredHash);
-        tokenInput.value = "";
-        tokenFeedback.textContent = "Token valid! Fitur PRO HematDapur berhasil diaktifkan.";
-        tokenFeedback.className = "feedback-msg ok";
-
-        setTimeout(() => {
-          updateAccessUI();
-          renderRecommendations({ forceNew: false });
-        }, 350);
-      });
-
-      // Inisialisasi awal
-      ensureFirstOpenTimestamp();
-      renderRecommendations({ forceNew: false });
-      updateAccessUI();
-    })();
-  </script>
-</body>
-</html>
+          ingredients: ["Tauge & tahu kuning", "Kentang 250g", "Daun bawang, seledri & bawang"],
+          cookingSteps: [
+            "Tumis bawang putih, potongan tahu kuning, dan tauge sebentar dengan garam/kaldu lalu angkat.",
+            "Kukus atau goreng kentang, haluskan bersama bumbu serta daun bawang dan seledri, bentuk bulat pipih lalu goreng."
+          ]
