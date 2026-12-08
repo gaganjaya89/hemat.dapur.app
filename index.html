@@ -3,289 +3,198 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- HAK CIPTA KODE & HAK MILIK APLIKASI: HEMATDAPUR OFFICIAL -->
-  <title>HematDapur — Perencana Menu & Belanja Harian</title>
+  <title>HematDapur — Rencana Menu Harian Hemat & Terukur</title>
   <style>
     :root {
-      --primary: #1b5e20;
-      --primary-dark: #144618;
-      --primary-light: #e8f5e9;
+      --bg: #f6f8f5;
+      --surface: #ffffff;
+      --surface-soft: #eef4ec;
+      --text: #18221b;
+      --muted: #58665c;
+      --primary: #1f6f43;
+      --primary-dark: #165331;
       --accent: #d97706;
-      --accent-soft: #fffbeb;
-      --gold-bg: linear-gradient(135deg, #163020 0%, #244732 100%);
-      --bg: #f3f6f4;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-    }
-
-    body.pro-theme {
-      --bg: #f7f5f0;
-      --card: #fffdf9;
-      --primary: #163020;
-      --primary-dark: #0e2116;
-      --primary-light: #fef3c7;
-      --border: #eadbc0;
+      --accent-soft: #fef3c7;
+      --border: #dce5da;
+      --danger: #b91c1c;
+      --success: #15803d;
+      --shadow: 0 10px 28px rgba(24, 34, 27, 0.08);
+      --radius: 14px;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      -webkit-user-select: none;
-      -moz-user-select: none;
-      -ms-user-select: none;
-      user-select: none;
-    }
-
-    input, select, textarea {
-      -webkit-user-select: text;
-      -moz-user-select: text;
-      -ms-user-select: text;
-      user-select: text;
     }
 
     body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding: 16px;
-      line-height: 1.5;
-      transition: background 0.25s ease;
+      line-height: 1.55;
+      padding-bottom: 48px;
     }
 
     .container {
-      max-width: 540px;
+      max-width: 920px;
       margin: 0 auto;
+      padding: 20px 16px;
     }
 
-    .safari-note {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      color: #1e3a8a;
-      border-radius: 12px;
-      padding: 8px 12px;
-      margin-bottom: 12px;
-      font-size: 0.76rem;
+    header.topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
 
-    .topbar {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 15px 16px;
-      margin-bottom: 14px;
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 14px 16px;
       display: flex;
+      flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
       align-items: center;
       gap: 10px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
     }
 
-    body.pro-theme .topbar {
-      background: var(--gold-bg);
-      border-color: #c59b43;
-      color: #ffffff;
-      box-shadow: 0 8px 22px rgba(22, 48, 32, 0.16);
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 8px 12px;
+      border-radius: 10px;
+      letter-spacing: 0.3px;
     }
 
-    .brand h1 {
-      font-size: 1.22rem;
-      color: var(--primary);
-      letter-spacing: -0.2px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
     }
 
-    body.pro-theme .brand h1 {
-      color: #fde68a;
-    }
-
-    .brand p {
-      font-size: 0.78rem;
+    .brand-sub {
+      font-size: 0.82rem;
       color: var(--muted);
     }
 
-    body.pro-theme .brand p {
-      color: #e5e7eb;
+    .status-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .badge {
-      font-size: 0.74rem;
-      font-weight: 700;
+    .pill {
+      font-size: 0.8rem;
+      font-weight: 600;
       padding: 6px 12px;
       border-radius: 999px;
-      background: var(--primary-light);
-      color: var(--primary);
-      white-space: nowrap;
-    }
-
-    .badge.pro {
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      color: #111827;
-      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
-    }
-
-    .pro-banner {
-      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-      border: 1px solid #f59e0b;
-      border-radius: 14px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      font-size: 0.8rem;
-      color: #78350f;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .trust-badges {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .trust-item {
-      background: var(--card);
+      background: var(--surface-soft);
+      color: var(--primary-dark);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 10px;
-      font-size: 0.74rem;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 6px;
+    }
+
+    .pill.pro {
+      background: #dcfce7;
+      color: var(--success);
+      border-color: #86efac;
+    }
+
+    .pill.warning {
+      background: var(--accent-soft);
+      color: #92400e;
+      border-color: #fcd34d;
     }
 
     .card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-top: 18px;
     }
 
-    body.pro-theme .card {
-      box-shadow: 0 6px 18px rgba(120, 53, 15, 0.05);
+    h1 {
+      font-size: 1.5rem;
+      line-height: 1.25;
+      margin-bottom: 8px;
     }
 
-    .card h2 {
-      font-size: 1.02rem;
+    h2 {
+      font-size: 1.15rem;
       margin-bottom: 10px;
-      color: var(--text);
     }
 
-    .segment-switch {
+    h3 {
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+    }
+
+    p.lead {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .controls-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .seg-btn {
-      border: 1.5px solid var(--border);
-      background: #f9fafb;
-      color: var(--text);
-      padding: 10px;
-      border-radius: 12px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .seg-btn.active {
-      border-color: var(--primary);
-      background: var(--primary-light);
-      color: var(--primary);
-    }
-
-    body.pro-theme .seg-btn.active {
-      border-color: #d97706;
-      background: #fef3c7;
-      color: #78350f;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
     }
 
     label {
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 600;
       margin-bottom: 6px;
-      margin-top: 10px;
+      color: var(--text);
     }
 
-    label:first-of-type {
-      margin-top: 0;
-    }
-
-    input, select {
+    select,
+    input[type="text"] {
       width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #d1d5db;
-      border-radius: 11px;
+      padding: 11px 12px;
+      border: 1px solid #c6d3c4;
+      border-radius: 10px;
       font-size: 0.95rem;
       background: #fff;
-    }
-
-    body.pro-theme input,
-    body.pro-theme select {
-      border-color: #dec9a3;
-    }
-
-    .presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 8px;
-    }
-
-    .chip {
-      border: 1px solid var(--border);
-      background: #f9fafb;
       color: var(--text);
-      padding: 6px 11px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
     }
 
-    .chip:hover {
+    select:focus,
+    input[type="text"]:focus {
+      outline: 2px solid rgba(31, 111, 67, 0.25);
       border-color: var(--primary);
-      background: var(--primary-light);
-      color: var(--primary);
-    }
-
-    .tol-info {
-      margin-top: 8px;
-      font-size: 0.78rem;
-      color: var(--muted);
-      background: #f8fafc;
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 1px dashed #cbd5e1;
-    }
-
-    body.pro-theme .tol-info {
-      background: #fffbeb;
-      border-color: #f59e0b;
-      color: #78350f;
     }
 
     .btn {
-      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.93rem;
+      font-weight: 600;
+      text-decoration: none;
       border: none;
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.94rem;
-      font-weight: 700;
       cursor: pointer;
-      margin-top: 12px;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
     }
 
     .btn-primary {
@@ -293,533 +202,712 @@
       color: #fff;
     }
 
-    body.pro-theme .btn-primary {
-      background: linear-gradient(135deg, #163020, #234731);
-      border: 1px solid #d97706;
-      color: #fde68a;
-    }
-
-    .btn-wa {
-      background: #128c7e;
-      color: #fff;
+    .btn-primary:hover {
+      background: var(--primary-dark);
     }
 
     .btn-secondary {
-      background: #eef2f7;
-      color: var(--text);
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
     }
 
-    .menu-header {
+    .btn-wa {
+      background: #16a34a;
+      color: #fff;
+      width: 100%;
+      padding: 13px 18px;
+      font-size: 0.98rem;
+    }
+
+    .btn-wa:hover {
+      background: #15803d;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .stat-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-top: 2px;
+      color: var(--primary-dark);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .menu-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .menu-meta {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 10px;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
     }
 
-    .tag-pill {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
+    .tag {
+      background: var(--surface-soft);
+      color: var(--primary-dark);
       padding: 3px 9px;
       border-radius: 999px;
-      margin-bottom: 5px;
-    }
-
-    .pill-pas {
-      background: #dcfce7;
-      color: #166534;
-    }
-
-    .pill-plus {
-      background: #fef3c7;
-      color: #92400e;
+      font-weight: 600;
     }
 
     .price-tag {
-      background: #ecfdf5;
-      color: #065f46;
       font-weight: 700;
+      color: var(--text);
+    }
+
+    .ingredients {
       font-size: 0.88rem;
-      padding: 6px 11px;
-      border-radius: 10px;
-      white-space: nowrap;
-    }
-
-    body.pro-theme .price-tag {
-      background: #fef3c7;
-      color: #78350f;
-      border: 1px solid #f59e0b;
-    }
-
-    .worth-box {
-      background: #fffbeb;
-      border: 1px solid #fcd34d;
-      color: #92400e;
-      font-size: 0.82rem;
-      padding: 9px 11px;
-      border-radius: 10px;
-      margin: 8px 0 10px;
-    }
-
-    .checklist-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 0;
-      border-bottom: 1px dashed var(--border);
-      font-size: 0.89rem;
-      gap: 8px;
-    }
-
-    .checklist-item:last-child {
-      border-bottom: none;
-    }
-
-    .checklist-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .checklist-item input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      accent-color: #15803d;
-      flex-shrink: 0;
-    }
-
-    .done {
-      text-decoration: line-through;
       color: var(--muted);
     }
 
-    .steps {
-      margin-top: 8px;
-      padding-left: 18px;
-      font-size: 0.87rem;
-      color: #374151;
+    .pro-section {
+      margin-top: 18px;
+      border: 1px solid #bbf7d0;
+      background: #f0fdf4;
+      border-radius: var(--radius);
+      padding: 18px;
     }
 
-    .steps li {
+    .shopping-list {
+      margin-top: 10px;
+      padding-left: 20px;
+      font-size: 0.92rem;
+    }
+
+    .shopping-list li {
       margin-bottom: 5px;
     }
 
-    .paywall {
-      border: 2px solid var(--accent);
-      background: #fffaf5;
+    /* Paywall Overlay */
+    .paywall-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 18, 0.72);
+      backdrop-filter: blur(3px);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
     }
 
-    .order-box {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px dashed #f97316;
+    .paywall-overlay.active {
+      display: flex;
     }
 
-    .notice {
-      font-size: 0.77rem;
-      color: var(--muted);
+    .paywall-box {
+      background: var(--surface);
+      max-width: 480px;
+      width: 100%;
+      border-radius: 18px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border);
+    }
+
+    .price-banner {
+      background: var(--accent-soft);
+      border: 1px solid #f59e0b;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .price-banner .label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #92400e;
+      letter-spacing: 0.4px;
+    }
+
+    .price-banner .amount {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 2px 0;
+    }
+
+    .price-banner .note {
+      font-size: 0.84rem;
+      color: #78350f;
+    }
+
+    .token-row {
+      display: flex;
+      gap: 8px;
       margin-top: 8px;
     }
 
-    .hidden {
-      display: none;
+    .feedback-msg {
+      font-size: 0.86rem;
+      margin-top: 8px;
+      min-height: 20px;
+      font-weight: 600;
+    }
+
+    .feedback-msg.error {
+      color: var(--danger);
+    }
+
+    .feedback-msg.ok {
+      color: var(--success);
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 16px 0;
+    }
+
+    .small-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .token-row {
+        flex-direction: column;
+      }
     }
   </style>
 </head>
-<body oncontextmenu="return false;">
-  <div class="container">
-    <!-- CATATAN PENGGUNA iOS / SAFARI -->
-    <div class="safari-note">
-      <strong>Pengguna iPhone / iOS:</strong> Jika link dibuka dari dalam aplikasi chat/sosmed dan tampilan atau tombol terasa terbatas, salin tautan lalu buka langsung di <strong>Safari</strong>.
-    </div>
-
-    <!-- HEADER BRANDING -->
-    <div class="topbar">
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
       <div class="brand">
-        <h1>HematDapur <span id="proCrown" class="hidden" style="font-size:0.9rem; color:#f59e0b;">★ PRO</span></h1>
-        <p id="brandSubtitle">Sistem Rekomendasi Menu & Belanja Hemat Nusantara</p>
+        <div class="brand-badge">HD</div>
+        <div>
+          <div class="brand-title">HematDapur</div>
+          <div class="brand-sub">Perencana menu harian sesuai anggaran belanja</div>
+        </div>
       </div>
-      <div id="statusBadge" class="badge">Trial: Sisa 3 Hari</div>
-    </div>
-
-    <!-- JAMINAN KREDIBILITAS -->
-    <div id="trustBadges" class="trust-badges">
-      <div class="trust-item">
-        <span style="color:#16a34a; font-weight:bold;">✓</span> Sekali Bayar Akses PRO
-      </div>
-      <div class="trust-item">
-        <span style="color:#16a34a; font-weight:bold;">✓</span> Akses Lifetime Selamanya
-      </div>
-    </div>
-
-    <!-- BANNER PRO -->
-    <div id="proBanner" class="pro-banner hidden">
-      <span><strong>Status PRO Aktif:</strong> Akses penuh selamanya terverifikasi.</span>
-      <strong>OFFICIAL PRO</strong>
-    </div>
-
-    <!-- PAYWALL & PEMESANAN TOKEN -->
-    <div id="paywallCard" class="card paywall hidden">
-      <h2 style="color:#92400e;">Masa Trial 3 Hari Telah Selesai</h2>
-      <p style="font-size: 0.89rem; margin-bottom: 10px; color:#451a03;">
-        Aktifkan akses <strong>PRO Selamanya (Sekali Bayar)</strong> untuk katalog menu lengkap, fitur anti-repetisi, toleransi budget cerdas (+20%), dan daftar belanja WhatsApp.
-      </p>
-
-      <!-- VERIFIKASI TOKEN -->
-      <label for="licenseInput">Aktivasi Kode Lisensi PRO</label>
-      <input type="text" id="licenseInput" placeholder="Masukkan Kode Token (Contoh: HD45-7K9M-A1)" />
-      <button class="btn btn-primary" onclick="_0x8a1f()">Aktifkan Akses PRO Selamanya</button>
-      <p id="licenseMsg" class="notice"></p>
-
-      <!-- FORMULIR PESAN TOKEN -->
-      <div class="order-box">
-        <p style="font-size: 0.85rem; font-weight: 700; color:#78350f; margin-bottom: 6px;">
-          Belum Memiliki Kode Token Lisensi?
-        </p>
-        <p style="font-size: 0.8rem; color:#6b7280; margin-bottom: 10px;">
-          Isi formulir singkat di bawah ini untuk memesan token resmi via WhatsApp Admin (detail pembayaran diinformasikan saat konfirmasi chat):
-        </p>
-
-        <label for="buyerName">Nama Lengkap</label>
-        <input type="text" id="buyerName" placeholder="Masukkan nama Anda..." />
-
-        <label for="buyerWa">Nomor WhatsApp Aktif</label>
-        <input type="tel" id="buyerWa" placeholder="Contoh: 081234567890" />
-
-        <button type="button" class="btn btn-wa" onclick="_0x3b2c()">
-          Pesan Kode Token via WhatsApp
+      <div class="status-bar">
+        <span id="statusBadge" class="pill warning">Trial Aktif</span>
+        <button type="button" class="btn btn-secondary" id="openTokenBtn" style="padding: 6px 12px; font-size: 0.82rem;">
+          Punya Token PRO?
         </button>
       </div>
     </div>
+  </header>
 
-    <!-- KONTEN UTAMA APLIKASI -->
-    <div id="appContent">
-      <div class="card">
-        <h2>1. Pilih Kategori & Anggaran Dapur</h2>
+  <main class="container">
+    <section class="card">
+      <h1>Atur Menu Harian Sesuai Anggaran Dapur</h1>
+      <p class="lead">
+        Pilih kategori kebutuhan dan target anggaran harian Anda (mulai Rp15.000 hingga Rp60.000) untuk mendapatkan rekomendasi kombinasi menu yang pas.
+      </p>
 
-        <div class="segment-switch">
-          <button type="button" id="segKos" class="seg-btn active" onclick="_0x1d4e('kos')">
-            Anak Kos / Praktis (1-2 Org)
-          </button>
-          <button type="button" id="segIbu" class="seg-btn" onclick="_0x1d4e('ibu')">
-            Ibu Rumah Tangga (3-4 Org)
-          </button>
+      <div class="controls-grid">
+        <div>
+          <label for="segmentSelect">Kategori Kebutuhan</label>
+          <select id="segmentSelect">
+            <option value="semua">Semua Kebutuhan</option>
+            <option value="kos">Anak Kos / Praktis</option>
+            <option value="keluarga">Keluarga Harian</option>
+          </select>
         </div>
 
-        <label for="budgetInput">Target Budget Belanja (Rp)</label>
-        <input type="number" id="budgetInput" value="20000" min="10000" step="1000" oninput="_0x4f8b()" />
-
-        <div id="kosPresets" class="presets">
-          <button type="button" class="chip" onclick="_0x5a2d(15000, '1-2')">Rp15rb (Super Hemat)</button>
-          <button type="button" class="chip" onclick="_0x5a2d(20000, '1-2')">Rp20rb (Kos Harian)</button>
-          <button type="button" class="chip" onclick="_0x5a2d(25000, '1-2')">Rp25rb (Kenyang Plus)</button>
+        <div>
+          <label for="budgetSelect">Target Anggaran Harian</label>
+          <select id="budgetSelect">
+            <option value="15000">Rp15.000</option>
+            <option value="25000">Rp25.000</option>
+            <option value="35000">Rp35.000</option>
+            <option value="50000" selected>Rp50.000</option>
+            <option value="60000">Rp60.000</option>
+          </select>
         </div>
 
-        <div id="ibuPresets" class="presets hidden">
-          <button type="button" class="chip" onclick="_0x5a2d(35000, '3-4')">Rp35rb (Keluarga Hemat)</button>
-          <button type="button" class="chip" onclick="_0x5a2d(45000, '3-4')">Rp45rb (Menu Seimbang)</button>
-          <button type="button" class="chip" onclick="_0x5a2d(60000, '3-4')">Rp60rb (Keluarga Lengkap)</button>
+        <div>
+          <label for="daySelect">Hari / Paket Kombinasi</label>
+          <select id="daySelect">
+            <option value="1">Hari 1</option>
+            <option value="2">Hari 2</option>
+            <option value="3">Hari 3</option>
+            <option value="4">Hari 4</option>
+            <option value="5">Hari 5</option>
+          </select>
         </div>
-
-        <div id="toleranceInfo" class="tol-info">
-          Batas toleransi +20%: maksimal <strong>Rp24.000</strong> (untuk rekomendasi tambahan bernilai tinggi).
-        </div>
-
-        <label for="porsiSelect">Jumlah Porsi / Konsumsi</label>
-        <select id="porsiSelect">
-          <option value="1-2" selected>1–2 Orang (Kos / Pasangan)</option>
-          <option value="3-4">3–4 Orang (Keluarga Kecil)</option>
-        </select>
-
-        <label for="stokInput">Bahan Tersedia di Dapur/Kulkas (Opsional)</label>
-        <input type="text" id="stokInput" placeholder="Contoh: telur, tempe, bawang, ikan asin..." />
-
-        <button class="btn btn-primary" onclick="_0x9c3e()">Rekomendasikan Menu Cerdas</button>
       </div>
 
-      <!-- HASIL REKOMENDASI MENU -->
-      <div id="resultCard" class="card hidden">
-        <div class="menu-header">
-          <div>
-            <span id="fitBadge" class="tag-pill pill-pas">PAS BUDGET</span>
-            <h2 id="menuTitle" style="margin-bottom: 2px;">-</h2>
-            <p id="menuMeta" style="font-size: 0.79rem; color: var(--muted);">-</p>
-          </div>
-          <div id="totalEstBadge" class="price-tag">Rp0</div>
+      <div class="actions-row">
+        <button type="button" class="btn btn-primary" id="generateBtn">Tampilkan Rekomendasi</button>
+        <button type="button" class="btn btn-secondary" id="shuffleBtn">Acak Opsi Lain</button>
+      </div>
+
+      <div class="summary-strip">
+        <div class="stat-box">
+          <div class="stat-label">Target Anggaran</div>
+          <div class="stat-value" id="targetBudgetDisplay">Rp50.000</div>
         </div>
+        <div class="stat-box">
+          <div class="stat-label">Estimasi Total Menu</div>
+          <div class="stat-value" id="totalCostDisplay">Rp0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Sisa Anggaran</div>
+          <div class="stat-value" id="remainingBudgetDisplay">Rp0</div>
+        </div>
+      </div>
+    </section>
 
-        <div id="worthNoteBox" class="worth-box hidden"></div>
+    <section class="card">
+      <h2>Rekomendasi Menu Terpilih</h2>
+      <p class="lead" id="budgetNote">Menampilkan kombinasi menu yang disesuaikan dengan anggaran pilihan Anda.</p>
+      <div class="menu-grid" id="menuGrid"></div>
+    </section>
 
-        <p style="font-size: 0.85rem; font-weight: 700; margin-top: 6px; margin-bottom: 4px;">
-          Daftar Belanja Pasar/Warung (Interaktif):
-        </p>
-        <div id="checklistBox"></div>
+    <section class="pro-section" id="proPanel">
+      <h2>Fitur PRO: Daftar Belanja Terpadu & Tips Efisiensi</h2>
+      <p class="lead" id="proSubtitle">
+        Akses penuh daftar belanja bahan gabungan, estimasi porsi, dan catatan efisiensi belanja harian.
+      </p>
+      <ul class="shopping-list" id="shoppingList"></ul>
+    </section>
+  </main>
 
-        <p style="font-size: 0.85rem; font-weight: 700; margin-top: 12px;">Panduan Memasak Singkat:</p>
-        <ol id="stepsBox" class="steps"></ol>
+  <!-- PAYWALL MODAL -->
+  <div class="paywall-overlay" id="paywallOverlay" aria-modal="true" role="dialog">
+    <div class="paywall-box">
+      <span class="pill warning">Masa Uji Coba 3 Hari Berakhir</span>
+      <h2 style="margin-top: 10px;">Lanjutkan Akses Penuh HematDapur PRO</h2>
+      <p class="lead" style="font-size: 0.9rem;">
+        Masa uji coba gratis 3 hari telah selesai. Aktifkan lisensi PRO sekali bayar untuk membuka seluruh kombinasi menu hingga anggaran Rp60.000 dan daftar belanja lengkap.
+      </p>
 
-        <button class="btn btn-wa" onclick="_0x6f1a()">Kirim Rincian Belanja ke WhatsApp</button>
-        <button class="btn btn-secondary" onclick="_0x9c3e()">Acak Rekomendasi Menu Lain</button>
+      <div class="price-banner">
+        <div class="label">Harga Akses PRO (Sekali Bayar / Lifetime)</div>
+        <div class="amount">Rp36.000</div>
+        <div class="note">Bayar sekali via transfer/QRIS admin, terima token lisensi HD45</div>
+      </div>
 
-        <p class="notice">
-          *Estimasi harga disesuaikan dengan rata-rata pasar tradisional Indonesia. Riwayat menu disimpan otomatis di memori perangkat Anda.
-        </p>
+      <label for="tokenInput">Sudah punya token lisensi? Masukkan di sini</label>
+      <div class="token-row">
+        <input type="text" id="tokenInput" placeholder="Contoh: HD45-HEMAT-01" autocomplete="off" />
+        <button type="button" class="btn btn-primary" id="activateTokenBtn">Aktifkan</button>
+      </div>
+      <div class="feedback-msg" id="tokenFeedback"></div>
+
+      <hr class="divider" />
+
+      <p style="font-size: 0.9rem; font-weight: 600; margin-bottom: 8px;">
+        Belum memiliki token? Pesan langsung ke Admin:
+      </p>
+      <a
+        id="waOrderLink"
+        href="https://wa.me/6285111028514?text=Halo%20Admin%20HematDapur%2C%20saya%20ingin%20membeli%20token%20lisensi%20PRO%20seharga%20Rp36.000."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-wa"
+      >
+        Pesan Token PRO via WhatsApp (Rp36.000)
+      </a>
+
+      <div class="small-note">
+        Admin WA: +62 851-1102-8514 • Lisensi berlaku untuk pemakaian pribadi/rumah tangga.
       </div>
     </div>
   </div>
 
-  <!-- OBFUSCATED & PROTECTED CORE LOGIC -->
   <script>
-    // DISABLE INSPECT ELEMENT KEYS
-    document.addEventListener("keydown", function(e) {
-      if (e.keyCode === 123 || (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74)) || (e.ctrlKey && e.keyCode === 85)) {
-        e.preventDefault();
-      }
-    });
+    (function () {
+      const ADMIN_WA = "6285111028514";
+      const PRO_PRICE_TEXT = "Rp36.000";
+      const TRIAL_DAYS = 3;
+      const DAY_MS = 24 * 60 * 60 * 1000;
 
-    // OBFUSCATED ENGINE
-    const _0x1a = 3;
-    const _0x2b = 0.20;
-    const _0x3c = "62 851-1102-8514"; // GANTI DENGAN NO WA ADMIN ANDA
-
-    const _0x4d = [
-      "HD45-7K9M-A1", "HD45-3P8W-A2", "HD45-9R2T-A3", "HD45-4X6Y-A4", "HD45-8B5V-A5",
-      "HD45-2J7D-A6", "HD45-6N4C-A7", "HD45-5F3H-A8", "HD45-1L8K-A9", "HD45-9Z2P-B1",
-      "HD45-4M7W-B2", "HD45-8R3X-B3", "HD45-2T6V-B4", "HD45-6K5D-B5", "HD45-3Y9C-B6",
-      "HD45-7H4F-B7", "HD45-5P2L-B8", "HD45-1V8M-B9", "HD45-9D3W-C1", "HD45-4C7R-C2"
-    ];
-
-    const _0x5e = [
-      { id:"kos_01", porsi:"1-2", nama:"Orak-Arik Telur Tahu + Tumis Sawi Hijau", worthNote:"Dengan toleransi +20%, dapat ditambah 1 sosis/bakso agar variasi lauk semakin tinggi.", bahan:[{item:"Telur ayam",jumlah:"2 butir",harga:5500},{item:"Tahu putih",jumlah:"2 potong",harga:3500},{item:"Sawi hijau",jumlah:"1 ikat kecil",harga:3500},{item:"Bawang putih, merah & cabai",jumlah:"Secukupnya",harga:4500}], langkah:["Tumis irisan bawang dan cabai hingga harum, masukkan tahu dan telur lalu orak-arik.","Masukkan sawi hijau dan sedikit air, masak 1-2 menit lalu tambahkan garam."] },
-      { id:"kos_02", porsi:"1-2", nama:"Tumis Ikan Asin Peda Cabai + Lalap Timun", worthNote:"Tambahan ≤20% sangat cocok untuk menambah 1/2 papan tempe sebagai penyeimbang rasa gurih asin.", bahan:[{item:"Ikan asin peda",jumlah:"2 ekor",harga:6500},{item:"Timun segar",jumlah:"1 buah",harga:3000},{item:"Bawang merah, putih & cabai rawit",jumlah:"Secukupnya",harga:5500},{item:"Gula & penyedap",jumlah:"1 bks",harga:1500}], langkah:["Bilas ikan asin peda dengan air hangat, goreng hingga matang lalu tiriskan.","Tumis bumbu iris bersama sedikit gula, masukkan ikan asin peda dan aduk singkat."] },
-      { id:"kos_03", porsi:"1-2", nama:"Nasi Goreng Kampung Telur + Timun Segar", worthNote:"Toleransi +20% dapat dimanfaatkan untuk menambah 2 butir bakso iris.", bahan:[{item:"Telur ayam",jumlah:"2 butir",harga:5500},{item:"Bawang merah, putih & cabai",jumlah:"Secukupnya",harga:5000},{item:"Kecap manis & bumbu",jumlah:"Secukupnya",harga:2500},{item:"Timun segar",jumlah:"1 buah",harga:3000}], langkah:["Tumis bumbu halus/iris hingga wangi, buat orak-arik telur di sisi wajan.","Masukkan nasi putih dingin, beri kecap manis dan aduk cepat."] },
-      { id:"kos_04", porsi:"1-2", nama:"Tahu Cabai Garam Krispi + Tumis Kangkung", worthNote:"Sisa budget ≤20% sangat pas untuk taburan bawang goreng atau tempe renyah.", bahan:[{item:"Tahu putih",jumlah:"3 potong",harga:5000},{item:"Kangkung segar",jumlah:"1 ikat",harga:3500},{item:"Bawang putih & cabai rawit",jumlah:"Secukupnya",harga:5000},{item:"Tepung bumbu",jumlah:"2 sdm",harga:3000}], langkah:["Potong dadu tahu, balur tepung tipis lalu goreng krispi. Tumis bersama cincangan bawang putih & cabai.","Tumis kangkung terpisah secara cepat agar warna tetap hijau."] },
-      { id:"kos_05", porsi:"1-2", nama:"Tumis Teri Medan Cabai Hijau + Sayur Bening Bayam", worthNote:"Opsi +20% dapat dipakai menambah tempe goreng agar lauk semakin mengenyangkan.", bahan:[{item:"Teri medan",jumlah:"50 gr",harga:7000},{item:"Bayam segar",jumlah:"1 ikat",harga:3500},{item:"Cabai hijau & bawang",jumlah:"Secukupnya",harga:5500},{item:"Bumbu bening",jumlah:"Secukupnya",harga:2000}], langkah:["Goreng garing teri medan, lalu tumis bersama irisan cabai hijau dan bawang merah.","Didihkan air, masukkan irisan bawang dan bayam selama 1-2 menit."] },
-      { id:"ibu_01", porsi:"3-4", nama:"Tumis Tempe Kecap + Sayur Bening Bayam", worthNote:"Toleransi +20% bisa digunakan untuk menambah jagung manis pada sayur bening.", bahan:[{item:"Tempe",jumlah:"1 papan",harga:6000},{item:"Bayam segar",jumlah:"2 ikat",harga:6000},{item:"Bawang merah, putih & cabai",jumlah:"1 paket",harga:6500},{item:"Kecap manis",jumlah:"2 bks",harga:4000}], langkah:["Goreng tempe setengah matang, tumis dengan irisan bawang, cabai, dan kecap manis.","Rebus air, masukkan bawang merah dan garam, masak bayam hingga matang."] },
-      { id:"ibu_02", porsi:"3-4", nama:"Tumis Ikan Asin Kapas Krispi + Sayur Bening Bayam", worthNote:"Toleransi +20% sangat bernilai untuk menambah 1 papan tempe goreng tepung.", bahan:[{item:"Ikan asin kapas",jumlah:"100 gr",harga:9000},{item:"Bayam segar",jumlah:"2 ikat",harga:6000},{item:"Bawang merah, putih & cabai",jumlah:"1 paket",harga:6500},{item:"Bumbu dapur",jumlah:"1 paket",harga:3000}], langkah:["Goreng ikan asin kapas hingga renyah garing, tumis sebentar bersama irisan cabai.","Masak sayur bening bayam dengan bumbu bawang sederhana."] },
-      { id:"ibu_03", porsi:"3-4", nama:"Telur Dadar Tahu Tebal + Oseng Kacang Panjang", worthNote:"Dengan toleransi +20%, dapat ditambah 1 butir telur lagi agar porsi dadar lebih tebal.", bahan:[{item:"Telur ayam",jumlah:"3 butir",harga:8000},{item:"Tahu putih",jumlah:"4 potong",harga:6500},{item:"Kacang panjang",jumlah:"1 ikat besar",harga:5500},{item:"Bumbu iris & cabai",jumlah:"1 paket",harga:6500}], langkah:["Hancurkan tahu, campur dengan kocokan telur dan bumbu, goreng hingga matang.","Tumis kacang panjang dengan bawang merah, putih, dan sedikit kecap."] },
-      { id:"ibu_04", porsi:"3-4", nama:"Semur Tahu Tempe Kecap + Tumis Labu Siam", worthNote:"Tambahan ≤20% dapat dipakai menambah stok tahu/tempe untuk makan malam.", bahan:[{item:"Tahu & tempe",jumlah:"1 set paket",harga:10000},{item:"Labu siam",jumlah:"2 buah",harga:6500},{item:"Kecap manis & rempah",jumlah:"1 paket",harga:7000},{item:"Bumbu iris",jumlah:"1 paket",harga:6500}], langkah:["Ungkep tahu dan tempe bersama bumbu halus semur dan kecap hingga meresap.","Tumis irisan labu siam hingga lembut dan gurih."] },
-      { id:"ibu_05", porsi:"3-4", nama:"Sup Wortel Kentang Bakso + Tempe Krispi", worthNote:"Toleransi +20% bisa dipakai menambah ceker/sayap ayam untuk kaldu sup.", bahan:[{item:"Wortel & kentang",jumlah:"300 gr",harga:9000},{item:"Bakso sapi/ayam",jumlah:"12 butir",harga:14000},{item:"Tempe",jumlah:"1 papan",harga:6000},{item:"Daun bawang & bumbu sup",jumlah:"1 paket",harga:8500}], langkah:["Rebus kentang dan wortel hingga empuk, masukkan bakso serta bumbu tumis sup.","Goreng tempe irisan tipis dengan ketumbar dan garam hingga garing."] }
-    ];
-
-    let _0x6f = null;
-
-    function _0x7g(n) { return "Rp" + Math.round(Number(n || 0)).toLocaleString("id-ID"); }
-
-    function _0x1d4e(s) {
-      document.getElementById("segKos").classList.toggle("active", s === "kos");
-      document.getElementById("segIbu").classList.toggle("active", s === "ibu");
-      document.getElementById("kosPresets").classList.toggle("hidden", s !== "kos");
-      document.getElementById("ibuPresets").classList.toggle("hidden", s !== "ibu");
-      if (s === "kos") _0x5a2d(20000, "1-2"); else _0x5a2d(40000, "3-4");
-    }
-
-    function _0x5a2d(v, p) {
-      document.getElementById("budgetInput").value = v;
-      if (p) document.getElementById("porsiSelect").value = p;
-      _0x4f8b();
-    }
-
-    function _0x4f8b() {
-      const b = Number(document.getElementById("budgetInput").value || 20000);
-      const m = Math.round(b * (1 + _0x2b));
-      document.getElementById("toleranceInfo").innerHTML = `Batas toleransi +20%: maksimal <strong>${_0x7g(m)}</strong> (untuk rekomendasi tambahan bernilai tinggi).`;
-    }
-
-    function _0x8h() {
-      let f = localStorage.getItem("hematdapur_first_open");
-      if (!f) { f = Date.now().toString(); localStorage.setItem("hematdapur_first_open", f); }
-      return Number(f);
-    }
-
-    function _0x9i() { return localStorage.getItem("hematdapur_is_pro") === "true"; }
-
-    function _0x10j() { return Math.floor((Date.now() - _0x8h()) / (1000 * 60 * 60 * 24)); }
-
-    function _0x11k(p) {
-      document.body.classList.toggle("pro-theme", p);
-      document.getElementById("proCrown").classList.toggle("hidden", !p);
-      document.getElementById("proBanner").classList.toggle("hidden", !p);
-      document.getElementById("trustBadges").classList.toggle("hidden", p);
-      document.getElementById("brandSubtitle").textContent = p ? "Edisi PRO Selamanya • Sistem Rekomendasi Menu Cerdas" : "Sistem Rekomendasi Menu & Belanja Hemat Nusantara";
-    }
-
-    function _0x12l() {
-      const b = document.getElementById("statusBadge");
-      const pw = document.getElementById("paywallCard");
-      const ac = document.getElementById("appContent");
-
-      if (_0x9i()) {
-        _0x11k(true);
-        b.textContent = "PRO • Selamanya";
-        b.classList.add("pro");
-        pw.classList.add("hidden");
-        ac.classList.remove("hidden");
-        return true;
-      }
-
-      _0x11k(false);
-      const e = _0x10j();
-      const r = Math.max(0, _0x1a - e);
-
-      if (e >= _0x1a) {
-        b.textContent = "Trial Habis";
-        b.classList.remove("pro");
-        pw.classList.remove("hidden");
-        ac.classList.add("hidden");
-        return false;
-      } else {
-        b.textContent = `Trial: Sisa ${r === 0 ? 1 : r} Hari`;
-        b.classList.remove("pro");
-        pw.classList.add("hidden");
-        ac.classList.remove("hidden");
-        return true;
-      }
-    }
-
-    function _0x8a1f() {
-      const c = document.getElementById("licenseInput").value.trim().toUpperCase();
-      const m = document.getElementById("licenseMsg");
-      if (_0x4d.includes(c)) {
-        localStorage.setItem("hematdapur_is_pro", "true");
-        m.style.color = "#1b5e20";
-        m.textContent = "Kode Lisensi Valid! Akses PRO Selamanya Berhasil Diaktifkan.";
-        _0x12l();
-      } else {
-        m.style.color = "#b91c1c";
-        m.textContent = "Kode lisensi tidak valid atau belum terdaftar. Periksa kembali format token Anda.";
-      }
-    }
-
-    function _0x3b2c() {
-      const n = document.getElementById("buyerName").value.trim();
-      const w = document.getElementById("buyerWa").value.trim();
-      const m = document.getElementById("licenseMsg");
-      if (!n || !w) {
-        m.style.color = "#b91c1c";
-        m.textContent = "Mohon lengkapi Nama Lengkap dan Nomor WhatsApp untuk pemesanan token.";
-        return;
-      }
-      const t = `Halo Admin *HematDapur*,\n\nSaya ingin memesan Kode Lisensi PRO Akses Selamanya.\n\n*Data Pemesan:*\n• Nama: ${n}\n• WhatsApp: ${w}\n\nMohon info pembayaran untuk aktivasi akun saya. Terima kasih!`;
-      window.open(`https://wa.me/${_0x3c}?text=${encodeURIComponent(t)}`, "_blank");
-    }
-
-    function _0x13m() {
-      try { return JSON.parse(localStorage.getItem("hematdapur_menu_history") || "[]"); } catch { return []; }
-    }
-
-    function _0x14n(id) {
-      const h = _0x13m().filter(x => x !== id);
-      h.push(id);
-      localStorage.setItem("hematdapur_menu_history", JSON.stringify(h.slice(-12)));
-    }
-
-    function _0x15o(m, st) {
-      const k = st.split(",").map(s => s.trim().toLowerCase()).filter(Boolean);
-      const items = m.bahan.map(b => {
-        const s = k.some(w => b.item.toLowerCase().includes(w));
-        return { ...b, sudahAda: s, hargaEfektif: s ? 0 : b.harga };
-      });
-      const t = items.reduce((a, x) => a + x.hargaEfektif, 0);
-      return { items, total: t };
-    }
-
-    function _0x9c3e() {
-      if (!_0x12l()) return;
-      const b = Math.max(10000, Number(document.getElementById("budgetInput").value || 20000));
-      const mb = b * (1 + _0x2b);
-      const p = document.getElementById("porsiSelect").value;
-      const st = document.getElementById("stokInput").value;
-      const h = _0x13m();
-
-      const ev = _0x5e.map(m => {
-        const { items, total } = _0x15o(m, st);
-        return { ...m, items, total, porsiMatch: m.porsi === p, inBudget: total <= b, inTolerance: total > b && total <= mb };
-      });
-
-      let pool = ev.filter(x => x.porsiMatch && (x.inBudget || x.inTolerance));
-      if (pool.length === 0) pool = ev.filter(x => x.porsiMatch).sort((x, y) => x.total - y.total).slice(0, 4);
-      if (pool.length === 0) pool = ev.sort((x, y) => x.total - y.total).slice(0, 4);
-
-      const fp = pool.filter(x => !h.includes(x.id));
-      const finalPool = fp.length > 0 ? fp : pool;
-      const chosen = finalPool[Math.floor(Math.random() * finalPool.length)];
-      _0x14n(chosen.id);
-
-      _0x6f = {
-        id: chosen.id, nama: chosen.nama, porsi: chosen.porsi, budget: b,
-        totalEstimasi: chosen.total, selisih: b - chosen.total, isOverBudget: chosen.total > b,
-        worthNote: chosen.worthNote, bahan: chosen.items, langkah: chosen.langkah
+      const STORAGE_KEYS = {
+        FIRST_OPEN: "hematdapur_first_open",
+        PRO_TOKEN: "hematdapur_pro_token",
+        MENU_HISTORY: "hematdapur_menu_history"
       };
-      _0x16p();
-    }
 
-    function _0x16p() {
-      if (!_0x6f) return;
-      document.getElementById("resultCard").classList.remove("hidden");
-      document.getElementById("menuTitle").textContent = _0x6f.nama;
+      const VALID_TOKENS = [
+        "HD45-HEMAT-01", "HD45-HEMAT-02", "HD45-HEMAT-03", "HD45-HEMAT-04", "HD45-HEMAT-05",
+        "HD45-HEMAT-06", "HD45-HEMAT-07", "HD45-HEMAT-08", "HD45-HEMAT-09", "HD45-HEMAT-10",
+        "HD45-HEMAT-11", "HD45-HEMAT-12", "HD45-HEMAT-13", "HD45-HEMAT-14", "HD45-HEMAT-15",
+        "HD45-HEMAT-16", "HD45-HEMAT-17", "HD45-HEMAT-18", "HD45-HEMAT-19", "HD45-HEMAT-20"
+      ];
 
-      const fb = document.getElementById("fitBadge");
-      const wb = document.getElementById("worthNoteBox");
+      // Katalog menu dengan variasi harga rendah, menengah, hingga porsi 50rb-60rb
+      const MENU_CATALOG = [
+        {
+          id: "kos_01",
+          title: "Telur Dadar Daun Bawang + Tumis Buncis",
+          segment: "kos",
+          cost: 15000,
+          ingredients: ["2 butir telur", "Buncis 150g", "Daun bawang & bumbu dasar"]
+        },
+        {
+          id: "kos_02",
+          title: "Tahu Tempe Bacem + Sambal Terasi",
+          segment: "kos",
+          cost: 16000,
+          ingredients: ["Tahu putih", "Tempe papan kecil", "Gula merah, kecap & cabai"]
+        },
+        {
+          id: "kel_01",
+          title: "Sop Sayur Wortel Kol + Bakso Sapi",
+          segment: "keluarga",
+          cost: 22000,
+          ingredients: ["Wortel & kol", "Bakso 6 butir", "Bawang putih, seledri & kaldu"]
+        },
+        {
+          id: "kos_03",
+          title: "Ayam Suwir Kemangi + Nasi Hangat",
+          segment: "kos",
+          cost: 24000,
+          ingredients: ["Dada ayam fillet 150g", "Daun kemangi", "Bawang merah, bawang putih & cabai"]
+        },
+        {
+          id: "kel_02",
+          title: "Capcay Sayur Bakso & Telur Puyuh",
+          segment: "keluarga",
+          cost: 25000,
+          ingredients: ["Sawi hijau, wortel, kembang kol", "Telur puyuh 8 butir", "Saus tiram & bawang putih"]
+        },
+        {
+          id: "kel_03",
+          title: "Ayam Ungkep Goreng + Tahu Tempe + Lalapan",
+          segment: "keluarga",
+          cost: 28000,
+          ingredients: ["Potongan ayam 250g", "Tahu & tempe", "Bumbu ungkep kuning & sambal"]
+        },
+        {
+          id: "kel_04",
+          title: "Semur Telur & Tahu + Tumis Kangkung",
+          segment: "keluarga",
+          cost: 24000,
+          ingredients: ["3 butir telur & tahu", "Kangkung 2 ikat", "Kecap manis, pala & bawang"]
+        },
+        {
+          id: "kel_05",
+          title: "Pepes Tahu Jamur + Ikan Kembung Goreng",
+          segment: "keluarga",
+          cost: 30000,
+          ingredients: ["2 ekor ikan kembung", "Tahu & jamur tiram", "Daun pisang & bumbu rempah"]
+        },
+        {
+          id: "kel_06",
+          title: "Ayam Kecap Pedas Manis + Cah Pakcoy",
+          segment: "keluarga",
+          cost: 32000,
+          ingredients: ["Ayam paha/sayap 300g", "Pakcoy 250g", "Kecap, bawang bombai & cabai"]
+        },
+        {
+          id: "kel_07",
+          title: "Gulai Telur & Kacang Panjang + Tempe Mendoan",
+          segment: "keluarga",
+          cost: 29000,
+          ingredients: ["3 butir telur", "Kacang panjang & tempe", "Santan encer & bumbu gulai"]
+        }
+      ];
 
-      if (_0x6f.isOverBudget) {
-        const pp = Math.round(((_0x6f.totalEstimasi - _0x6f.budget) / _0x6f.budget) * 100);
-        fb.textContent = `TOLERANSI +${pp}% (WORTH IT)`;
-        fb.className = "tag-pill pill-plus";
-        wb.classList.remove("hidden");
-        wb.innerHTML = `<strong>Nilai Tambah Anggaran (+${_0x7g(Math.abs(_0x6f.selisih))}):</strong> ${_0x6f.worthNote}`;
-      } else {
-        fb.textContent = "PAS BUDGET";
-        fb.className = "tag-pill pill-pas";
-        wb.classList.add("hidden");
+      const segmentSelect = document.getElementById("segmentSelect");
+      const budgetSelect = document.getElementById("budgetSelect");
+      const daySelect = document.getElementById("daySelect");
+      const generateBtn = document.getElementById("generateBtn");
+      const shuffleBtn = document.getElementById("shuffleBtn");
+      const menuGrid = document.getElementById("menuGrid");
+      const shoppingList = document.getElementById("shoppingList");
+      const targetBudgetDisplay = document.getElementById("targetBudgetDisplay");
+      const totalCostDisplay = document.getElementById("totalCostDisplay");
+      const remainingBudgetDisplay = document.getElementById("remainingBudgetDisplay");
+      const budgetNote = document.getElementById("budgetNote");
+      const statusBadge = document.getElementById("statusBadge");
+      const openTokenBtn = document.getElementById("openTokenBtn");
+      const paywallOverlay = document.getElementById("paywallOverlay");
+      const tokenInput = document.getElementById("tokenInput");
+      const activateTokenBtn = document.getElementById("activateTokenBtn");
+      const tokenFeedback = document.getElementById("tokenFeedback");
+      const waOrderLink = document.getElementById("waOrderLink");
+
+      let currentCombo = [];
+      let seedOffset = 0;
+
+      function formatRupiah(num) {
+        return "Rp" + Math.round(num).toLocaleString("id-ID");
       }
 
-      const sb = _0x6f.selisih >= 0 ? `Efisiensi ${_0x7g(_0x6f.selisih)} dari target` : `Selisih ${_0x7g(Math.abs(_0x6f.selisih))} (Batas Toleransi +20%)`;
-      document.getElementById("menuMeta").textContent = `Porsi ${_0x6f.porsi} orang • Target ${_0x7g(_0x6f.budget)} • ${sb}`;
-      document.getElementById("totalEstBadge").textContent = _0x7g(_0x6f.totalEstimasi);
+      function getSavedToken() {
+        return (localStorage.getItem(STORAGE_KEYS.PRO_TOKEN) || "").trim().toUpperCase();
+      }
 
-      const cb = document.getElementById("checklistBox");
-      cb.innerHTML = "";
-      _0x6f.bahan.forEach((item, i) => {
-        const r = document.createElement("div");
-        r.className = "checklist-item";
-        const txt = item.sudahAda ? `${item.item} (${item.jumlah}) — [Tersedia di Dapur]` : `${item.item} (${item.jumlah})`;
-        r.innerHTML = `
-          <label class="checklist-left" style="margin:0; font-weight:500; cursor:pointer;">
-            <input type="checkbox" id="chk_${i}" ${item.sudahAda ? "checked" : ""} onchange="_0x17q(${i})" />
-            <span id="txt_${i}" class="${item.sudahAda ? "done" : ""}">${txt}</span>
-          </label>
-          <strong>${item.sudahAda ? "Rp0" : _0x7g(item.hargaEfektif)}</strong>
-        `;
-        cb.appendChild(r);
+      function isProActive() {
+        const saved = getSavedToken();
+        return Boolean(saved && VALID_TOKENS.includes(saved));
+      }
+
+      function ensureFirstOpenTimestamp() {
+        const raw = localStorage.getItem(STORAGE_KEYS.FIRST_OPEN);
+        const parsed = Number(raw);
+        if (!raw || Number.isNaN(parsed) || parsed <= 0) {
+          const now = Date.now();
+          localStorage.setItem(STORAGE_KEYS.FIRST_OPEN, String(now));
+          return now;
+        }
+        return parsed;
+      }
+
+      function isTrialExpired() {
+        if (isProActive()) return false;
+        const firstOpen = ensureFirstOpenTimestamp();
+        const elapsedDays = (Date.now() - firstOpen) / DAY_MS;
+        return elapsedDays >= TRIAL_DAYS;
+      }
+
+      function syncWaLink(budgetVal) {
+        const message = `Halo Admin HematDapur, saya ingin membeli token lisensi PRO seharga ${PRO_PRICE_TEXT} (rencana anggaran harian ${formatRupiah(budgetVal)}).`;
+        waOrderLink.href = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(message)}`;
+      }
+
+      function updateAccessUI() {
+        const pro = isProActive();
+        const expired = isTrialExpired();
+
+        if (pro) {
+          statusBadge.textContent = "PRO Aktif";
+          statusBadge.className = "pill pro";
+          openTokenBtn.textContent = "Lisensi PRO Aktif";
+          paywallOverlay.classList.remove("active");
+        } else if (expired) {
+          statusBadge.textContent = "Trial Habis • Perlu Token";
+          statusBadge.className = "pill warning";
+          openTokenBtn.textContent = "Buka Akses PRO";
+          paywallOverlay.classList.add("active");
+        } else {
+          const firstOpen = ensureFirstOpenTimestamp();
+          const daysLeft = Math.max(1, Math.ceil(TRIAL_DAYS - (Date.now() - firstOpen) / DAY_MS));
+          statusBadge.textContent = `Trial Sisa ${daysLeft} Hari`;
+          statusBadge.className = "pill warning";
+          openTokenBtn.textContent = "Punya Token PRO?";
+          paywallOverlay.classList.remove("active");
+        }
+      }
+
+      // Membangun kombinasi menu yang mengisi target budget (termasuk 50.000 dan 60.000)
+      function buildMenuCombination(targetBudget, segment, dayNum, extraOffset) {
+        const pool = MENU_CATALOG.filter((item) => {
+          if (segment === "semua") return true;
+          if (segment === "kos") return item.segment === "kos" || item.cost <= 25000;
+          if (segment === "keluarga") return item.segment === "keluarga" || item.cost >= 15000;
+          return true;
+        });
+
+        const basePool = pool.length ? pool : MENU_CATALOG;
+        const rotated = [];
+        const startIdx = ((dayNum - 1) * 2 + extraOffset) % basePool.length;
+        for (let i = 0; i < basePool.length; i++) {
+          rotated.push(basePool[(startIdx + i) % basePool.length]);
+        }
+
+        const picked = [];
+        let runningTotal = 0;
+
+        // Pilih item hingga mendekati targetBudget tanpa melebihi targetBudget
+        for (const candidate of rotated) {
+          if (picked.some((p) => p.id === candidate.id)) continue;
+          if (runningTotal + candidate.cost <= targetBudget) {
+            picked.push(candidate);
+            runningTotal += candidate.cost;
+          }
+          if (picked.length >= 3 && runningTotal >= targetBudget * 0.72) {
+            break;
+          }
+        }
+
+        // Jika anggaran besar (50rb/60rb) dan total masih jauh di bawah target, cek ulang seluruh katalog
+        if (targetBudget >= 50000 && runningTotal < targetBudget * 0.75) {
+          for (const item of MENU_CATALOG) {
+            if (picked.some((p) => p.id === item.id)) continue;
+            if (runningTotal + item.cost <= targetBudget) {
+              picked.push(item);
+              runningTotal += item.cost;
+            }
+          }
+        }
+
+        if (!picked.length) {
+          const cheapest = [...MENU_CATALOG].sort((a, b) => a.cost - b.cost)[0];
+          picked.push(cheapest);
+        }
+
+        return picked;
+      }
+
+      function renderRecommendations() {
+        const targetBudget = Number(budgetSelect.value) || 50000;
+        const segment = segmentSelect.value;
+        const dayNum = Number(daySelect.value) || 1;
+
+        syncWaLink(targetBudget);
+
+        currentCombo = buildMenuCombination(targetBudget, segment, dayNum, seedOffset);
+        const totalCost = currentCombo.reduce((sum, item) => sum + item.cost, 0);
+        const remaining = targetBudget - totalCost;
+
+        targetBudgetDisplay.textContent = formatRupiah(targetBudget);
+        totalCostDisplay.textContent = formatRupiah(totalCost);
+        remainingBudgetDisplay.textContent = formatRupiah(remaining);
+
+        if (targetBudget >= 50000) {
+          budgetNote.textContent = `Anggaran ${formatRupiah(targetBudget)} dioptimalkan untuk kombinasi ${currentCombo.length} menu (total ${formatRupiah(totalCost)}) agar porsi dan variasi bahan sesuai target anggaran.`;
+        } else {
+          budgetNote.textContent = `Menampilkan ${currentCombo.length} menu dengan total estimasi ${formatRupiah(totalCost)} dari anggaran ${formatRupiah(targetBudget)}.`;
+        }
+
+        menuGrid.innerHTML = currentCombo
+          .map(
+            (item) => `
+          <article class="menu-card">
+            <div>
+              <div class="menu-meta">
+                <span class="tag">${item.segment === "kos" ? "Praktis / Kos" : "Keluarga"}</span>
+                <span class="price-tag">${formatRupiah(item.cost)}</span>
+              </div>
+              <h3 style="margin-top: 8px;">${item.title}</h3>
+              <p class="ingredients">${item.ingredients.join(" • ")}</p>
+            </div>
+          </article>
+        `
+          )
+          .join("");
+
+        const mergedIngredients = [];
+        currentCombo.forEach((item) => {
+          item.ingredients.forEach((ing) => {
+            if (!mergedIngredients.includes(ing)) {
+              mergedIngredients.push(ing);
+            }
+          });
+        });
+
+        shoppingList.innerHTML = [
+          ...mergedIngredients.map((ing) => `<li>${ing}</li>`),
+          `<li><strong>Total estimasi belanja:</strong> ${formatRupiah(totalCost)} (sisa ${formatRupiah(remaining)} dari target ${formatRupiah(targetBudget)})</li>`
+        ].join("");
+
+        localStorage.setItem(
+          STORAGE_KEYS.MENU_HISTORY,
+          JSON.stringify(currentCombo.map((m) => m.id))
+        );
+      }
+
+      generateBtn.addEventListener("click", () => {
+        if (isTrialExpired()) {
+          updateAccessUI();
+          return;
+        }
+        renderRecommendations();
       });
 
-      const sbx = document.getElementById("stepsBox");
-      sbx.innerHTML = "";
-      _0x6f.langkah.forEach(st => {
-        const li = document.createElement("li");
-        li.textContent = st;
-        sbx.appendChild(li);
+      shuffleBtn.addEventListener("click", () => {
+        if (isTrialExpired()) {
+          updateAccessUI();
+          return;
+        }
+        seedOffset += 1;
+        renderRecommendations();
       });
-    }
 
-    function _0x17q(i) {
-      const c = document.getElementById(`chk_${i}`);
-      const t = document.getElementById(`txt_${i}`);
-      t.classList.toggle("done", c.checked);
-    }
+      budgetSelect.addEventListener("change", () => {
+        seedOffset = 0;
+        renderRecommendations();
+      });
 
-    function _0x6f1a() {
-      if (!_0x6f) return;
-      const it = _0x6f.bahan.map(b => b.sudahAda ? `- [v] ${b.item} (${b.jumlah}) - Stok Dapur` : `- [ ] ${b.item} (${b.jumlah}) - ${_0x7g(b.hargaEfektif)}`).join("\n");
-      const p = `🛒 *Daftar Belanja HematDapur*\nMenu: *${_0x6f.nama}*\nPorsi: ${_0x6f.porsi} orang\nTotal Estimasi: *${_0x7g(_0x6f.totalEstimasi)}*\n\n*Rincian Bahan:*\n${it}\n\n_Dibuat via Aplikasi HematDapur_`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(p)}`, "_blank");
-    }
+      segmentSelect.addEventListener("change", () => {
+        seedOffset = 0;
+        renderRecommendations();
+      });
 
-    _0x8h();
-    _0x4f8b();
-    _0x12l();
+      daySelect.addEventListener("change", () => {
+        seedOffset = 0;
+        renderRecommendations();
+      });
+
+      openTokenBtn.addEventListener("click", () => {
+        tokenFeedback.textContent = "";
+        tokenFeedback.className = "feedback-msg";
+        if (isProActive()) {
+          tokenFeedback.textContent = `Token aktif: ${getSavedToken()}`;
+          tokenFeedback.className = "feedback-msg ok";
+        }
+        paywallOverlay.classList.add("active");
+      });
+
+      activateTokenBtn.addEventListener("click", () => {
+        const entered = (tokenInput.value || "").trim().toUpperCase();
+        if (!entered) {
+          tokenFeedback.textContent = "Silakan masukkan kode token HD45 terlebih dahulu.";
+          tokenFeedback.className = "feedback-msg error";
+          return;
+        }
+
+        if (!VALID_TOKENS.includes(entered)) {
+          tokenFeedback.textContent = "Token tidak dikenali. Periksa kembali penulisan token HD45 Anda.";
+          tokenFeedback.className = "feedback-msg error";
+          return;
+        }
+
+        localStorage.setItem(STORAGE_KEYS.PRO_TOKEN, entered);
+        tokenFeedback.textContent = "Token valid! Fitur PRO HematDapur berhasil diaktifkan.";
+        tokenFeedback.className = "feedback-msg ok";
+
+        setTimeout(() => {
+          updateAccessUI();
+          renderRecommendations();
+        }, 350);
+      });
+
+      // Inisialisasi awal
+      ensureFirstOpenTimestamp();
+      renderRecommendations();
+      updateAccessUI();
+    })();
   </script>
 </body>
 </html>
