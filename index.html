@@ -125,6 +125,39 @@
       margin-top: 18px;
     }
 
+    .hero-banner {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .footage-frame {
+      background: linear-gradient(145deg, #eef6ec 0%, #fef8ea 100%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footage-frame svg {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      display: block;
+    }
+
+    .footage-caption {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+      text-align: center;
+      font-weight: 600;
+    }
+
     h1 {
       font-size: 1.5rem;
       line-height: 1.25;
@@ -222,6 +255,15 @@
 
     .btn-secondary:hover {
       background: #e1ece0;
+    }
+
+    .btn-share {
+      background: #0f766e;
+      color: #fff;
+    }
+
+    .btn-share:hover {
+      background: #115e59;
     }
 
     .btn-wa {
@@ -445,6 +487,12 @@
       margin-top: 10px;
     }
 
+    @media (max-width: 720px) {
+      .hero-banner {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 520px) {
       .token-row {
         flex-direction: column;
@@ -473,10 +521,51 @@
 
   <main class="container">
     <section class="card">
-      <h1>Atur Menu Harian Sesuai Anggaran Dapur</h1>
-      <p class="lead">
-        Ketik langsung nominal target anggaran harian Anda (misalnya Rp15.000, Rp35.000, Rp50.000, atau Rp60.000) untuk mendapatkan rekomendasi kombinasi menu, bahan, dan cara memasak yang pas.
-      </p>
+      <div class="hero-banner">
+        <div>
+          <h1>Atur Menu Harian Sesuai Anggaran Dapur</h1>
+          <p class="lead">
+            Ketik langsung nominal target anggaran harian Anda (misalnya Rp15.000, Rp35.000, Rp50.000, atau Rp60.000) untuk mendapatkan rekomendasi kombinasi menu, bahan, dan cara memasak yang pas.
+          </p>
+        </div>
+
+        <!-- Footage Visual Dapur Hemat -->
+        <div class="footage-frame" aria-label="Ilustrasi Dapur Hemat">
+          <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi panci masak, sayuran segar, dan catatan anggaran dapur hemat">
+            <rect x="6" y="6" width="308" height="173" rx="14" fill="#ffffff" stroke="#d5e2d3" stroke-width="2" />
+            <!-- Rak / meja dapur -->
+            <rect x="24" y="138" width="272" height="12" rx="6" fill="#1f6f43" />
+            <rect x="36" y="150" width="12" height="16" rx="3" fill="#58665c" />
+            <rect x="272" y="150" width="12" height="16" rx="3" fill="#58665c" />
+
+            <!-- Panci & uap masakan hangat -->
+            <path d="M98 76 Q94 64 102 54" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" />
+            <path d="M124 72 Q120 58 128 48" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" />
+            <path d="M150 76 Q146 64 154 54" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" />
+
+            <rect x="74" y="94" width="104" height="44" rx="10" fill="#2d8a56" />
+            <rect x="82" y="86" width="88" height="10" rx="5" fill="#165331" />
+            <rect x="116" y="79" width="20" height="8" rx="4" fill="#d97706" />
+            <rect x="58" y="102" width="16" height="8" rx="4" fill="#165331" />
+            <rect x="178" y="102" width="16" height="8" rx="4" fill="#165331" />
+
+            <!-- Sayuran & bahan segar di sisi kanan -->
+            <circle cx="226" cy="116" r="20" fill="#86efac" stroke="#1f6f43" stroke-width="2.5" />
+            <path d="M226 100 L226 132 M212 112 L240 120 M214 124 L238 108" stroke="#15803d" stroke-width="2.2" stroke-linecap="round" />
+
+            <ellipse cx="262" cy="122" rx="16" ry="13" fill="#fde68a" stroke="#d97706" stroke-width="2.5" />
+            <line x1="254" y1="115" x2="270" y2="129" stroke="#d97706" stroke-width="2" />
+
+            <!-- Badge hemat -->
+            <rect x="24" y="22" width="128" height="28" rx="14" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" />
+            <text x="88" y="40" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#92400e">DAPUR HEMAT</text>
+
+            <rect x="162" y="22" width="134" height="28" rx="14" fill="#eef4ec" stroke="#1f6f43" stroke-width="1.5" />
+            <text x="229" y="40" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#165331">MENU TERUKUR</text>
+          </svg>
+          <div class="footage-caption">Bahan segar, porsi pas, anggaran tetap terjaga</div>
+        </div>
+      </div>
 
       <div class="controls-grid">
         <div>
@@ -517,6 +606,15 @@
       <div class="actions-row">
         <button type="button" class="btn btn-primary" id="generateBtn">Tampilkan Rekomendasi</button>
         <button type="button" class="btn btn-secondary" id="shuffleBtn">Acak Opsi Lain</button>
+        <a
+          id="shareWaBtn"
+          href="https://wa.me/?text=HematDapur"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-share"
+        >
+          Bagikan Menu ke WA
+        </a>
       </div>
 
       <div class="summary-strip">
@@ -822,6 +920,7 @@
       const daySelect = document.getElementById("daySelect");
       const generateBtn = document.getElementById("generateBtn");
       const shuffleBtn = document.getElementById("shuffleBtn");
+      const shareWaBtn = document.getElementById("shareWaBtn");
       const menuGrid = document.getElementById("menuGrid");
       const shoppingList = document.getElementById("shoppingList");
       const targetBudgetDisplay = document.getElementById("targetBudgetDisplay");
@@ -888,9 +987,17 @@
         return elapsedDays >= TRIAL_DAYS;
       }
 
-      function syncWaLink(budgetVal) {
-        const message = `Halo Admin HematDapur, saya ingin membeli token lisensi PRO seharga ${PRO_PRICE_TEXT} (target anggaran harian ${formatRupiah(budgetVal)}).`;
-        waOrderLink.href = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(message)}`;
+      function syncWaLinks(budgetVal, totalCost, combo) {
+        const orderMsg = `Halo Admin HematDapur, saya ingin membeli token lisensi PRO seharga ${PRO_PRICE_TEXT} (target anggaran harian ${formatRupiah(budgetVal)}).`;
+        waOrderLink.href = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(orderMsg)}`;
+
+        const menuLines = combo.map((m, idx) => `${idx + 1}. ${m.title} (${formatRupiah(m.cost)})`).join("\n");
+        const pageUrl = window.location.href;
+        const shareMsg =
+          `Rencana Menu HematDapur (Target ${formatRupiah(budgetVal)}, Estimasi ${formatRupiah(totalCost)}):\n` +
+          `${menuLines}\n\n` +
+          `Cek menu harian sesuai budget di sini: ${pageUrl}`;
+        shareWaBtn.href = `https://wa.me/?text=${encodeURIComponent(shareMsg)}`;
       }
 
       function updateAccessUI() {
@@ -1002,14 +1109,14 @@
         const segment = segmentSelect.value;
         const dayNum = Number(daySelect.value) || 1;
 
-        syncWaLink(targetBudget);
-
         const prevSig = forceNew ? lastComboSignature : "";
         currentCombo = buildMenuCombination(targetBudget, segment, dayNum, shuffleCounter, prevSig);
         lastComboSignature = currentCombo.map((m) => m.id).sort().join(",");
 
         const totalCost = currentCombo.reduce((sum, item) => sum + item.cost, 0);
         const remaining = targetBudget - totalCost;
+
+        syncWaLinks(targetBudget, totalCost, currentCombo);
 
         targetBudgetDisplay.textContent = formatRupiah(targetBudget);
         totalCostDisplay.textContent = formatRupiah(totalCost);
