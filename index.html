@@ -781,3 +781,366 @@
             "Tumis bawang putih, potongan tahu kuning, dan tauge sebentar dengan garam/kaldu lalu angkat.",
             "Kukus atau goreng kentang, haluskan bersama bumbu serta daun bawang dan seledri, bentuk bulat pipih lalu goreng."
           ]
+        },
+        {
+          id: "kel_10",
+          title: "Balado Terong Ungu + Telur Ceplok Kecap",
+          segment: "keluarga",
+          cost: 20000,
+          ingredients: ["2 buah terong ungu", "3 butir telur", "Cabai merah, tomat & bawang"],
+          cookingSteps: [
+            "Goreng potongan terong ungu hingga layu, lalu tumis sambal balado cabai merah, tomat, dan bawang hingga matang dan campurkan terong.",
+            "Ceplok telur satu per satu lalu beri siraman bumbu kecap manis dan bawang sebentar."
+          ]
+        },
+        {
+          id: "kel_11",
+          title: "Soto Ayam Bening Suwir + Tauge & Kol",
+          segment: "keluarga",
+          cost: 27000,
+          ingredients: ["Daging ayam 200g", "Tauge, kol & seledri", "Kunyit, jahe, serai & bawang"],
+          cookingSteps: [
+            "Rebus daging ayam dengan kunyit, jahe, serai, dan tumisan bawang hingga empuk, angkat ayam lalu suwir-suwir.",
+            "Sajikan kuah soto panas dengan suwiran ayam, seduhan tauge, irisan kol, dan taburan seledri."
+          ]
+        },
+        {
+          id: "kel_12",
+          title: "Tumis Buncis Wortel Daging Cincang",
+          segment: "keluarga",
+          cost: 31000,
+          ingredients: ["Daging sapi cincang 120g", "Buncis & wortel", "Bawang putih, saus tiram & merica"],
+          cookingSteps: [
+            "Tumis bawang putih hingga harum, masukkan daging sapi cincang dan aduk hingga berubah warna dan matang.",
+            "Tambahkan irisan wortel, buncis, saus tiram, merica, dan sedikit air, masak hingga sayur matang dan kuah meresap."
+          ]
+        }
+      ];
+
+      const segmentSelect = document.getElementById("segmentSelect");
+      const budgetInput = document.getElementById("budgetInput");
+      const daySelect = document.getElementById("daySelect");
+      const generateBtn = document.getElementById("generateBtn");
+      const shuffleBtn = document.getElementById("shuffleBtn");
+      const menuGrid = document.getElementById("menuGrid");
+      const shoppingList = document.getElementById("shoppingList");
+      const targetBudgetDisplay = document.getElementById("targetBudgetDisplay");
+      const totalCostDisplay = document.getElementById("totalCostDisplay");
+      const remainingBudgetDisplay = document.getElementById("remainingBudgetDisplay");
+      const budgetNote = document.getElementById("budgetNote");
+      const statusBadge = document.getElementById("statusBadge");
+      const openTokenBtn = document.getElementById("openTokenBtn");
+      const paywallOverlay = document.getElementById("paywallOverlay");
+      const tokenInput = document.getElementById("tokenInput");
+      const activateTokenBtn = document.getElementById("activateTokenBtn");
+      const tokenFeedback = document.getElementById("tokenFeedback");
+      const waOrderLink = document.getElementById("waOrderLink");
+
+      let currentCombo = [];
+      let shuffleCounter = 0;
+      let lastComboSignature = "";
+
+      function formatRupiah(num) {
+        return "Rp" + Math.round(num).toLocaleString("id-ID");
+      }
+
+      function getSanitizedBudget() {
+        const cleaned = String(budgetInput.value || "").replace(/[^0-9]/g, "");
+        const parsed = Number(cleaned);
+        if (!cleaned || Number.isNaN(parsed) || parsed < MIN_BUDGET) {
+          return DEFAULT_BUDGET;
+        }
+        return parsed;
+      }
+
+      async function sha256Hex(plainText) {
+        const encoder = new TextEncoder();
+        const data = encoder.encode(plainText);
+        const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+        const hashArray = Array.from(new Uint8Array(hashBuffer));
+        return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
+      }
+
+      function getSavedAuthHash() {
+        return (localStorage.getItem(STORAGE_KEYS.PRO_HASH) || "").trim().toLowerCase();
+      }
+
+      function isProActive() {
+        const savedHash = getSavedAuthHash();
+        return Boolean(savedHash && ALLOWED_TOKEN_HASHES.has(savedHash));
+      }
+
+      function ensureFirstOpenTimestamp() {
+        const raw = localStorage.getItem(STORAGE_KEYS.FIRST_OPEN);
+        const parsed = Number(raw);
+        if (!raw || Number.isNaN(parsed) || parsed <= 0) {
+          const now = Date.now();
+          localStorage.setItem(STORAGE_KEYS.FIRST_OPEN, String(now));
+          return now;
+        }
+        return parsed;
+      }
+
+      function isTrialExpired() {
+        if (isProActive()) return false;
+        const firstOpen = ensureFirstOpenTimestamp();
+        const elapsedDays = (Date.now() - firstOpen) / DAY_MS;
+        return elapsedDays >= TRIAL_DAYS;
+      }
+
+      function syncWaLink(budgetVal) {
+        const message = `Halo Admin HematDapur, saya ingin membeli token lisensi PRO seharga ${PRO_PRICE_TEXT} (target anggaran harian ${formatRupiah(budgetVal)}).`;
+        waOrderLink.href = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(message)}`;
+      }
+
+      function updateAccessUI() {
+        const pro = isProActive();
+        const expired = isTrialExpired();
+
+        if (pro) {
+          statusBadge.textContent = "PRO Aktif";
+          statusBadge.className = "pill pro";
+          openTokenBtn.textContent = "Lisensi PRO Aktif";
+          paywallOverlay.classList.remove("active");
+        } else if (expired) {
+          statusBadge.textContent = "Trial Habis • Perlu Token";
+          statusBadge.className = "pill warning";
+          openTokenBtn.textContent = "Buka Akses PRO";
+          paywallOverlay.classList.add("active");
+        } else {
+          const firstOpen = ensureFirstOpenTimestamp();
+          const daysLeft = Math.max(1, Math.ceil(TRIAL_DAYS - (Date.now() - firstOpen) / DAY_MS));
+          statusBadge.textContent = `Trial Sisa ${daysLeft} Hari`;
+          statusBadge.className = "pill warning";
+          openTokenBtn.textContent = "Punya Token PRO?";
+          paywallOverlay.classList.remove("active");
+        }
+      }
+
+      function seededShuffle(list, seed) {
+        const arr = [...list];
+        let state = (seed * 9301 + 49297) % 233280;
+        for (let i = arr.length - 1; i > 0; i--) {
+          state = (state * 9301 + 49297) % 233280;
+          const rnd = state / 233280;
+          const j = Math.floor(rnd * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      function attemptSingleCombination(pool, targetBudget, seed) {
+        const shuffled = seededShuffle(pool, seed);
+        const picked = [];
+        let runningTotal = 0;
+
+        for (const item of shuffled) {
+          if (picked.some((p) => p.id === item.id)) continue;
+          if (runningTotal + item.cost <= targetBudget) {
+            picked.push(item);
+            runningTotal += item.cost;
+          }
+          if (picked.length >= 3 && runningTotal >= targetBudget * 0.78) {
+            break;
+          }
+        }
+
+        let added = true;
+        while (added && picked.length < 4) {
+          added = false;
+          const remaining = targetBudget - runningTotal;
+          const fitting = seededShuffle(
+            pool.filter((item) => !picked.some((p) => p.id === item.id) && item.cost <= remaining),
+            seed + picked.length * 17
+          ).sort((a, b) => b.cost - a.cost);
+
+          if (fitting.length > 0) {
+            picked.push(fitting[0]);
+            runningTotal += fitting[0].cost;
+            added = true;
+          }
+        }
+
+        return picked;
+      }
+
+      function buildMenuCombination(targetBudget, segment, dayNum, attemptIndex, avoidSignature) {
+        const pool = MENU_CATALOG.filter((item) => {
+          if (item.cost > targetBudget) return false;
+          if (segment === "semua") return true;
+          if (segment === "kos") return item.segment === "kos" || item.cost <= Math.max(25000, targetBudget * 0.65);
+          if (segment === "keluarga") return item.segment === "keluarga" || item.cost <= targetBudget;
+          return true;
+        });
+
+        const activePool = pool.length ? pool : MENU_CATALOG.filter((m) => m.cost <= targetBudget);
+        const safePool = activePool.length ? activePool : [...MENU_CATALOG].sort((a, b) => a.cost - b.cost).slice(0, 1);
+
+        let bestPicked = [];
+        const baseSeed = dayNum * 101 + attemptIndex * 37;
+
+        for (let i = 0; i < 12; i++) {
+          const candidate = attemptSingleCombination(safePool, targetBudget, baseSeed + i * 13);
+          if (!candidate.length) continue;
+          const sig = candidate.map((m) => m.id).sort().join(",");
+          bestPicked = candidate;
+          if (!avoidSignature || sig !== avoidSignature) {
+            break;
+          }
+        }
+
+        if (!bestPicked.length) {
+          bestPicked.push(safePool[0]);
+        }
+
+        return bestPicked;
+      }
+
+      function renderRecommendations(options = {}) {
+        const forceNew = Boolean(options.forceNew);
+        const targetBudget = getSanitizedBudget();
+        const segment = segmentSelect.value;
+        const dayNum = Number(daySelect.value) || 1;
+
+        syncWaLink(targetBudget);
+
+        const prevSig = forceNew ? lastComboSignature : "";
+        currentCombo = buildMenuCombination(targetBudget, segment, dayNum, shuffleCounter, prevSig);
+        lastComboSignature = currentCombo.map((m) => m.id).sort().join(",");
+
+        const totalCost = currentCombo.reduce((sum, item) => sum + item.cost, 0);
+        const remaining = targetBudget - totalCost;
+
+        targetBudgetDisplay.textContent = formatRupiah(targetBudget);
+        totalCostDisplay.textContent = formatRupiah(totalCost);
+        remainingBudgetDisplay.textContent = formatRupiah(remaining);
+
+        const modeLabel = forceNew ? "Opsi variasi baru ditampilkan" : "Kombinasi menu disesuaikan";
+        budgetNote.textContent = `${modeLabel} untuk target ${formatRupiah(targetBudget)}: ${currentCombo.length} menu dengan estimasi total ${formatRupiah(totalCost)} (sisa ${formatRupiah(remaining)}).`;
+
+        menuGrid.innerHTML = currentCombo
+          .map(
+            (item) => `
+          <article class="menu-card">
+            <div>
+              <div class="menu-meta">
+                <span class="tag">${item.segment === "kos" ? "Praktis / Kos" : "Keluarga"}</span>
+                <span class="price-tag">${formatRupiah(item.cost)}</span>
+              </div>
+              <h3 style="margin-top: 8px;">${item.title}</h3>
+              <p class="ingredients"><strong>Bahan:</strong> ${item.ingredients.join(" • ")}</p>
+            </div>
+            <div class="cooking-box">
+              <div class="cooking-title">Cara Memasak</div>
+              <ol class="cooking-steps">
+                ${item.cookingSteps.map((step) => `<li>${step}</li>`).join("")}
+              </ol>
+            </div>
+          </article>
+        `
+          )
+          .join("");
+
+        const mergedIngredients = [];
+        currentCombo.forEach((item) => {
+          item.ingredients.forEach((ing) => {
+            if (!mergedIngredients.includes(ing)) {
+              mergedIngredients.push(ing);
+            }
+          });
+        });
+
+        shoppingList.innerHTML = [
+          ...mergedIngredients.map((ing) => `<li>${ing}</li>`),
+          `<li><strong>Total estimasi belanja:</strong> ${formatRupiah(totalCost)} (sisa ${formatRupiah(remaining)} dari target ${formatRupiah(targetBudget)})</li>`
+        ].join("");
+
+        localStorage.setItem(
+          STORAGE_KEYS.MENU_HISTORY,
+          JSON.stringify(currentCombo.map((m) => m.id))
+        );
+      }
+
+      generateBtn.addEventListener("click", () => {
+        if (isTrialExpired()) {
+          updateAccessUI();
+          return;
+        }
+        renderRecommendations({ forceNew: false });
+      });
+
+      shuffleBtn.addEventListener("click", () => {
+        if (isTrialExpired()) {
+          updateAccessUI();
+          return;
+        }
+        shuffleCounter += 1;
+        renderRecommendations({ forceNew: true });
+      });
+
+      budgetInput.addEventListener("input", () => {
+        shuffleCounter = 0;
+        renderRecommendations({ forceNew: false });
+      });
+
+      budgetInput.addEventListener("change", () => {
+        const cleanVal = getSanitizedBudget();
+        budgetInput.value = String(cleanVal);
+        shuffleCounter = 0;
+        renderRecommendations({ forceNew: false });
+      });
+
+      segmentSelect.addEventListener("change", () => {
+        shuffleCounter = 0;
+        renderRecommendations({ forceNew: false });
+      });
+
+      daySelect.addEventListener("change", () => {
+        shuffleCounter = 0;
+        renderRecommendations({ forceNew: false });
+      });
+
+      openTokenBtn.addEventListener("click", () => {
+        tokenFeedback.textContent = "";
+        tokenFeedback.className = "feedback-msg";
+        if (isProActive()) {
+          tokenFeedback.textContent = "Lisensi PRO sedang aktif di perangkat ini.";
+          tokenFeedback.className = "feedback-msg ok";
+        }
+        paywallOverlay.classList.add("active");
+      });
+
+      activateTokenBtn.addEventListener("click", async () => {
+        const entered = (tokenInput.value || "").trim().toUpperCase();
+        if (!entered) {
+          tokenFeedback.textContent = "Silakan masukkan token lisensi terlebih dahulu.";
+          tokenFeedback.className = "feedback-msg error";
+          return;
+        }
+
+        const enteredHash = await sha256Hex(entered);
+        if (!ALLOWED_TOKEN_HASHES.has(enteredHash)) {
+          tokenFeedback.textContent = "Token tidak dikenali. Periksa kembali penulisan token Anda.";
+          tokenFeedback.className = "feedback-msg error";
+          return;
+        }
+
+        localStorage.setItem(STORAGE_KEYS.PRO_HASH, enteredHash);
+        tokenInput.value = "";
+        tokenFeedback.textContent = "Token valid! Fitur PRO HematDapur berhasil diaktifkan.";
+        tokenFeedback.className = "feedback-msg ok";
+
+        setTimeout(() => {
+          updateAccessUI();
+          renderRecommendations({ forceNew: false });
+        }, 350);
+      });
+
+      // Inisialisasi awal
+      ensureFirstOpenTimestamp();
+      renderRecommendations({ forceNew: false });
+      updateAccessUI();
+    })();
+  </script>
+</body>
+</html>
